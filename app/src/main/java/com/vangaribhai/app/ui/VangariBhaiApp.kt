@@ -20,30 +20,16 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AccountCircle
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Campaign
-import androidx.compose.material.icons.outlined.ChatBubbleOutline
 import androidx.compose.material.icons.outlined.LocationOn
-import androidx.compose.material.icons.outlined.Recycling
-import androidx.compose.material.icons.outlined.Sell
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -52,8 +38,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -63,177 +47,94 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.vangaribhai.app.MainUiState
-import com.vangaribhai.app.MainViewModel
-import com.vangaribhai.app.MarketRate
-import com.vangaribhai.app.PostState
-import com.vangaribhai.app.ScrapPost
-import com.vangaribhai.app.UserRole
+import com.vangaribhai.app.ui.components.AppDestination
+import com.vangaribhai.app.ui.components.CampaignHeroCard
+import com.vangaribhai.app.ui.components.VangariAppScaffold
 import com.vangaribhai.app.ui.theme.Amber
 import com.vangaribhai.app.ui.theme.ElevatedSurface
 import com.vangaribhai.app.ui.theme.Emerald
 import com.vangaribhai.app.ui.theme.Slate
 import com.vangaribhai.app.ui.theme.TrustCyan
-
-private sealed class Destination(val route: String, val label: String, val icon: ImageVector) {
-    data object Timeline : Destination("timeline", "Timeline", Icons.Outlined.Recycling)
-    data object Campaigns : Destination("campaigns", "Campaigns", Icons.Outlined.Campaign)
-    data object Deals : Destination("deals", "Deals", Icons.Outlined.ChatBubbleOutline)
-    data object Profile : Destination("profile", "Profile", Icons.Outlined.AccountCircle)
-}
+import com.vangaribhai.app.ui.viewmodel.CommunityCampaign
+import com.vangaribhai.app.ui.viewmodel.MainViewModel
+import com.vangaribhai.app.ui.viewmodel.PostState
+import com.vangaribhai.app.ui.viewmodel.ScrapPost
+import com.vangaribhai.app.ui.viewmodel.UserRole
 
 private enum class TimelineFilter(val label: String) {
     ALL("All"), PAPER("Paper"), METALS("Metals"), EWASTE("E-Waste"), PLASTICS("Plastics")
 }
 
-private val bottomDestinations = listOf(Destination.Timeline, Destination.Campaigns, Destination.Deals, Destination.Profile)
-
 @Composable
 fun VangariBhaiApp(viewModel: MainViewModel) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val navController = rememberNavController()
-    val backStackEntry by navController.currentBackStackEntryAsState()
-    val currentRoute = backStackEntry?.destination?.route
+    val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
     var showCreatePost by rememberSaveable { mutableStateOf(false) }
     var selectedPost by remember { mutableStateOf<ScrapPost?>(null) }
 
-    Scaffold(
-        topBar = { VangariTopBar(uiState, viewModel::switchRole, viewModel::toggleLanguage) },
-        bottomBar = {
-            VangariBottomBar(currentRoute) { destination ->
-                navController.navigate(destination.route) {
-                    popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-                    launchSingleTop = true
-                    restoreState = true
-                }
+    VangariAppScaffold(
+        uiState = uiState,
+        currentRoute = currentRoute,
+        onNavigate = { destination ->
+            navController.navigate(destination.route) {
+                popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                launchSingleTop = true
+                restoreState = true
             }
         },
-        floatingActionButton = {
-            ExtendedFloatingActionButton(
-                onClick = { showCreatePost = true },
-                icon = { Icon(Icons.Outlined.Add, contentDescription = null) },
-                text = { Text("Post Scrap") },
-                containerColor = Emerald,
-                contentColor = Color(0xFF002113),
-            )
-        },
+        onRoleSwitch = viewModel::switchRole,
+        onLanguageToggle = viewModel::toggleLanguage,
+        onPostScrap = { showCreatePost = true },
     ) { innerPadding ->
-        Column(
+        NavHost(
+            navController = navController,
+            startDestination = AppDestination.TIMELINE.route,
             modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(innerPadding),
         ) {
-            DailyMarketRateTicker(uiState.marketRates)
-            NavHost(
-                navController = navController,
-                startDestination = Destination.Timeline.route,
-                modifier = Modifier.weight(1f),
-            ) {
-                composable(Destination.Timeline.route) {
-                    TimelineScreen(uiState.posts, uiState.role, onPostSelected = { selectedPost = it })
-                }
-                composable(Destination.Campaigns.route) {
-                    PlaceholderScreen("Community Campaigns", "Join neighbourhood drives and link your scrap to a local impact goal.")
-                }
-                composable(Destination.Deals.route) {
-                    DealChatScreen(
-                        post = uiState.posts.firstOrNull { it.state == PostState.RESERVED }
-                            ?: uiState.posts.firstOrNull { it.id == "mirpur-iron" },
-                        role = uiState.role,
-                        onVerifyPin = viewModel::verifyHandoverPin,
-                    )
-                }
-                composable(Destination.Profile.route) {
-                    ProfileKYCView()
-                }
+            composable(AppDestination.TIMELINE.route) {
+                TimelineScreen(uiState.posts, uiState.campaigns.firstOrNull(), uiState.role, { selectedPost = it }, { showCreatePost = true })
             }
+            composable(AppDestination.CAMPAIGNS.route) { CampaignsScreen(uiState.campaigns, onPostScrap = { showCreatePost = true }) }
+            composable(AppDestination.DEALS.route) {
+                DealChatScreen(
+                    post = uiState.posts.firstOrNull { it.state == PostState.RESERVED }
+                        ?: uiState.posts.firstOrNull { it.id == "mirpur-iron" },
+                    role = uiState.role,
+                    onVerifyPin = viewModel::verifyHandoverPin,
+                )
+            }
+            composable(AppDestination.PROFILE.route) { ProfileKYCView() }
         }
     }
 
     if (showCreatePost) CreatePostScreen(onDismiss = { showCreatePost = false })
-    selectedPost?.let { post -> PostDetailScreen(post, uiState.role, onDismiss = { selectedPost = null }) }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun VangariTopBar(uiState: MainUiState, onRoleSwitch: () -> Unit, onLanguageToggle: () -> Unit) {
-    CenterAlignedTopAppBar(
-        title = {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("Vangari Bhai", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                Text("Dhanmondi, Dhaka", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        },
-        navigationIcon = {
-            OutlinedButton(onClick = onRoleSwitch, modifier = Modifier.padding(start = 8.dp)) {
-                Text(if (uiState.role == UserRole.SELLER) "SELLER" else "COLLECTOR", style = MaterialTheme.typography.labelSmall)
-            }
-        },
-        actions = {
-            OutlinedButton(onClick = onLanguageToggle, modifier = Modifier.padding(end = 8.dp)) {
-                Text(if (uiState.usesBangla) "বাংলা" else "EN", style = MaterialTheme.typography.labelSmall)
-            }
-        },
-        colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = MaterialTheme.colorScheme.background),
-    )
+    selectedPost?.let { PostDetailScreen(it, uiState.role, onDismiss = { selectedPost = null }) }
 }
 
 @Composable
-private fun DailyMarketRateTicker(rates: List<MarketRate>) {
-    Card(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-        colors = CardDefaults.cardColors(containerColor = ElevatedSurface),
-        shape = RoundedCornerShape(16.dp),
-    ) {
-        Row(
-            modifier = Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 14.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(Icons.Outlined.Sell, contentDescription = null, tint = Emerald, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(8.dp))
-            Text("DAILY DHAKA RATES", style = MaterialTheme.typography.labelSmall, color = Emerald, fontWeight = FontWeight.Bold)
-            rates.forEach { rate ->
-                Spacer(Modifier.width(10.dp))
-                Text("${rate.material} ৳${rate.takaPerKg}/kg", style = MaterialTheme.typography.labelMedium)
-                Spacer(Modifier.width(10.dp))
-                Text("•", color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-    }
-}
-
-@Composable
-private fun VangariBottomBar(currentRoute: String?, onDestinationSelected: (Destination) -> Unit) {
-    NavigationBar(containerColor = ElevatedSurface) {
-        bottomDestinations.forEach { destination ->
-            NavigationBarItem(
-                selected = currentRoute == destination.route,
-                onClick = { onDestinationSelected(destination) },
-                icon = { Icon(destination.icon, contentDescription = destination.label) },
-                label = { Text(destination.label) },
-                colors = NavigationBarItemDefaults.colors(indicatorColor = Emerald.copy(alpha = 0.2f)),
-            )
-        }
-    }
-}
-
-@Composable
-private fun TimelineScreen(posts: List<ScrapPost>, role: UserRole, onPostSelected: (ScrapPost) -> Unit) {
+private fun TimelineScreen(
+    posts: List<ScrapPost>,
+    campaign: CommunityCampaign?,
+    role: UserRole,
+    onPostSelected: (ScrapPost) -> Unit,
+    onJoinAndPost: () -> Unit,
+) {
     var filter by rememberSaveable { mutableStateOf(TimelineFilter.ALL) }
     var availableOnly by rememberSaveable { mutableStateOf(false) }
     val visiblePosts = posts.filter { post ->
         val categoryMatches = when (filter) {
             TimelineFilter.ALL -> true
-            TimelineFilter.PAPER -> post.material.contains("paper", ignoreCase = true)
-            TimelineFilter.METALS -> post.material.contains("iron", ignoreCase = true) || post.material.contains("metal", ignoreCase = true)
-            TimelineFilter.EWASTE -> post.material.contains("e-waste", ignoreCase = true)
-            TimelineFilter.PLASTICS -> post.material.contains("plastic", ignoreCase = true)
+            TimelineFilter.PAPER -> post.material.contains("paper", true)
+            TimelineFilter.METALS -> post.material.contains("metal", true)
+            TimelineFilter.EWASTE -> post.material.contains("e-waste", true)
+            TimelineFilter.PLASTICS -> post.material.contains("plastic", true)
         }
         categoryMatches && (!availableOnly || post.state == PostState.AVAILABLE)
     }
 
-    LazyColumn(
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
+    LazyColumn(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        campaign?.let { item { CampaignHeroCard(it, onJoinAndPost) } }
         item {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text("Nearby scrap", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
@@ -248,6 +149,14 @@ private fun TimelineScreen(posts: List<ScrapPost>, role: UserRole, onPostSelecte
         }
         if (visiblePosts.isEmpty()) item { Text("No matching scrap posts nearby.", color = MaterialTheme.colorScheme.onSurfaceVariant) }
         items(visiblePosts, key = { it.id }) { post -> ScrapPostCard(post, role, onOpen = { onPostSelected(post) }) }
+    }
+}
+
+@Composable
+private fun CampaignsScreen(campaigns: List<CommunityCampaign>, onPostScrap: () -> Unit) {
+    LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        item { Text("Community campaigns", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold) }
+        items(campaigns, key = { it.id }) { CampaignHeroCard(it, onPostScrap) }
     }
 }
 
@@ -268,7 +177,7 @@ private fun ScrapPostCard(post: ScrapPost, role: UserRole, onOpen: () -> Unit) {
                 Row(modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Outlined.LocationOn, contentDescription = null, modifier = Modifier.size(15.dp))
                     Spacer(Modifier.width(4.dp))
-                    Text(fuzzyLocationTag(post), style = MaterialTheme.typography.labelSmall)
+                    Text(post.fuzzyLocation, style = MaterialTheme.typography.labelSmall)
                 }
             }
             Row(verticalAlignment = Alignment.Bottom, modifier = Modifier.fillMaxWidth()) {
@@ -286,12 +195,6 @@ private fun ScrapPostCard(post: ScrapPost, role: UserRole, onOpen: () -> Unit) {
     }
 }
 
-private fun fuzzyLocationTag(post: ScrapPost): String = when {
-    post.fuzzyLocation.contains("Badda", ignoreCase = true) -> "Badda • ~800m"
-    post.fuzzyLocation.contains("Mirpur", ignoreCase = true) -> "Mirpur • ~1 km"
-    else -> "Dhanmondi • ~800m"
-}
-
 @Composable
 private fun PostStateChip(state: PostState) {
     val (label, color) = when (state) {
@@ -301,15 +204,5 @@ private fun PostStateChip(state: PostState) {
     }
     Surface(color = color.copy(alpha = 0.14f), contentColor = color, shape = CircleShape) {
         Text(label, modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
-    }
-}
-
-@Composable
-private fun PlaceholderScreen(title: String, subtitle: String) {
-    Box(modifier = Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
-            Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
     }
 }

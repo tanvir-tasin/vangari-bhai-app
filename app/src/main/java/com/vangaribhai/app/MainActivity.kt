@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.vangaribhai.app.ui.VangariBhaiApp
 import com.vangaribhai.app.ui.theme.VangariBhaiTheme
+import com.vangaribhai.app.ui.viewmodel.MainViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

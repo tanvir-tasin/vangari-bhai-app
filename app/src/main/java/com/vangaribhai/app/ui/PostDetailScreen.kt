@@ -15,10 +15,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Send
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Pause
 import androidx.compose.material.icons.outlined.PlayArrow
-import androidx.compose.material.icons.outlined.Send
 import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -41,8 +41,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.vangaribhai.app.ScrapPost
-import com.vangaribhai.app.UserRole
+import com.vangaribhai.app.ui.viewmodel.ScrapPost
+import com.vangaribhai.app.ui.viewmodel.UserRole
 import com.vangaribhai.app.ui.theme.ElevatedSurface
 import com.vangaribhai.app.ui.theme.Emerald
 import com.vangaribhai.app.ui.theme.TrustCyan
@@ -94,7 +94,7 @@ fun PostDetailScreen(
                     },
                     enabled = commentDraft.isNotBlank(),
                 ) {
-                    Icon(Icons.Outlined.Send, contentDescription = "Send comment", tint = Emerald)
+                    Icon(Icons.AutoMirrored.Outlined.Send, contentDescription = "Send comment", tint = Emerald)
                 }
             }
 
