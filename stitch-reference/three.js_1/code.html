@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+<!-- STITCH_THREEJS_START:ANIMATION_2 class="fixed inset-0 w-full h-full bg-transparent" -->
+<div class="fixed inset-0 w-full h-full bg-transparent" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_2" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_2');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  // Three.js floating recyclable 3D artifacts (glass crystal, metallic node, folded paper origami) over eco fluid lighting
+const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || 220;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+camera.position.z = 7;
+
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+renderer.setSize(width, height);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+container.appendChild(renderer.domElement);
+
+// Lighting
+const ambientLight = new THREE.AmbientLight(0x101413, 1.5);
+scene.add(ambientLight);
+
+const greenLight = new THREE.PointLight(0x10b981, 3.5, 50);
+greenLight.position.set(-4, 3, 4);
+scene.add(greenLight);
+
+const cyanLight = new THREE.PointLight(0x38bdf8, 3.0, 50);
+cyanLight.position.set(4, -2, 3);
+scene.add(cyanLight);
+
+// Group to rotate artifacts
+const group = new THREE.Group();
+scene.add(group);
+
+// 1. Emerald Glass Octahedron (Recycled Glass Gem)
+const glassGeo = new THREE.OctahedronGeometry(1.2, 0);
+const glassMat = new THREE.MeshPhongMaterial({
+  color: 0x34d399,
+  shininess: 90,
+  transparent: true,
+  opacity: 0.85,
+  wireframe: false
+});
+const glassMesh = new THREE.Mesh(glassGeo, glassMat);
+glassMesh.position.set(-2.2, 0.2, 0);
+group.add(glassMesh);
+
+// 2. Cyan Metallic Icosahedron Node (Clean E-Waste / Metal)
+const metalGeo = new THREE.IcosahedronGeometry(0.9, 0);
+const metalMat = new THREE.MeshPhongMaterial({
+  color: 0x38bdf8,
+  shininess: 100,
+  specular: 0xffffff,
+  wireframe: true
+});
+const metalMesh = new THREE.Mesh(metalGeo, metalMat);
+metalMesh.position.set(0.2, -0.1, 0.5);
+group.add(metalMesh);
+
+// 3. Folded Cardboard / Paper Tetrahedron
+const paperGeo = new THREE.TetrahedronGeometry(1.1, 0);
+const paperMat = new THREE.MeshStandardMaterial({
+  color: 0x10b981,
+  roughness: 0.3,
+  metalness: 0.2
+});
+const paperMesh = new THREE.Mesh(paperGeo, paperMat);
+paperMesh.position.set(2.3, 0.4, -0.4);
+group.add(paperMesh);
+
+// Small floating sparkle particles
+const particleCount = 28;
+const pGeo = new THREE.BufferGeometry();
+const pPos = new Float32Array(particleCount * 3);
+for (let i = 0; i < particleCount * 3; i += 3) {
+  pPos[i] = (Math.random() - 0.5) * 10;
+  pPos[i+1] = (Math.random() - 0.5) * 5;
+  pPos[i+2] = (Math.random() - 0.5) * 4;
+}
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+const pMat = new THREE.PointsMaterial({ color: 0x34d399, size: 0.08, transparent: true, opacity: 0.7 });
+const particles = new THREE.Points(pGeo, pMat);
+scene.add(particles);
+
+// Mouse interaction tracking
+let mouseX = 0;
+let mouseY = 0;
+window.addEventListener('mousemove', (e) => {
+  mouseX = (e.clientX / window.innerWidth - 0.5) * 0.8;
+  mouseY = (e.clientY / window.innerHeight - 0.5) * 0.8;
+});
+
+let clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+  const elapsedTime = clock.getElapsedTime();
+
+  // Gentle float & spin
+  glassMesh.rotation.x = elapsedTime * 0.5;
+  glassMesh.rotation.y = elapsedTime * 0.7;
+  glassMesh.position.y = 0.2 + Math.sin(elapsedTime * 1.5) * 0.25;
+
+  metalMesh.rotation.y = -elapsedTime * 0.6;
+  metalMesh.rotation.z = elapsedTime * 0.4;
+  metalMesh.position.y = -0.1 + Math.cos(elapsedTime * 1.8) * 0.2;
+
+  paperMesh.rotation.x = elapsedTime * 0.4;
+  paperMesh.rotation.y = elapsedTime * 0.5;
+  paperMesh.position.y = 0.4 + Math.sin(elapsedTime * 1.2 + 1.0) * 0.22;
+
+  // Camera sway reacting subtly to mouse
+  group.rotation.y += (mouseX - group.rotation.y) * 0.05;
+  group.rotation.x += (-mouseY - group.rotation.x) * 0.05;
+
+  renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener('resize', () => {
+  const newW = container.clientWidth || window.innerWidth;
+  const newH = container.clientHeight || 220;
+  camera.aspect = newW / newH;
+  camera.updateProjectionMatrix();
+  renderer.setSize(newW, newH);
+});
+
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_2 -->
+</body>
+</html>

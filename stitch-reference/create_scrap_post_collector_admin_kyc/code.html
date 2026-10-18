@@ -1,0 +1,361 @@
+<!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_blank" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#101413;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-variant": "#323634", "on-secondary-container": "#00374d", "surface": "#101413", "on-primary-container": "#00422b", "on-background": "#e0e3e1", "surface-bright": "#363a39", "on-tertiary-fixed": "#002114", "inverse-surface": "#e0e3e1", "tertiary": "#45dfa4", "tertiary-fixed": "#68fcbf", "inverse-primary": "#006c49", "on-primary-fixed-variant": "#005236", "on-error": "#690005", "on-error-container": "#ffdad6", "on-primary": "#003824", "outline": "#86948a", "on-secondary": "#00354a", "surface-container-low": "#181c1b", "secondary-container": "#00a6e0", "surface-dim": "#101413", "on-tertiary-container": "#00422c", "outline-variant": "#3c4a42", "primary-fixed": "#6ffbbe", "surface-container": "#1c201f", "on-surface": "#e0e3e1", "surface-tint": "#4edea3", "secondary": "#7bd0ff", "on-surface-variant": "#bbcabf", "primary-fixed-dim": "#4edea3", "surface-container-lowest": "#0b0f0e", "on-tertiary": "#003825", "background": "#101413", "on-primary-fixed": "#002113", "surface-container-highest": "#323634", "on-secondary-fixed-variant": "#004c69", "on-tertiary-fixed-variant": "#005137", "inverse-on-surface": "#2d3130", "error": "#ffb4ab", "secondary-fixed": "#c4e7ff", "primary": "#4edea3", "secondary-fixed-dim": "#7bd0ff", "on-secondary-fixed": "#001e2c", "tertiary-fixed-dim": "#45dfa4", "error-container": "#93000a", "primary-container": "#10b981", "surface-container-high": "#272b2a", "tertiary-container": "#00b982" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "margin-desktop": "2rem", "margin-tablet": "1.5rem", "space-xl": "2rem", "gutter-desktop": "1.5rem", "space-sm": "0.5rem", "gutter": "1rem", "space-lg": "1.5rem", "space-md": "1rem", "margin": "1rem" }, fontFamily: { "data-mono-sm": ["JetBrains Mono"], "headline-xl-mobile": ["Plus Jakarta Sans"], "body-md": ["Inter"], "headline-xl": ["Plus Jakarta Sans"], "data-mono-lg": ["JetBrains Mono"], "body-sm": ["Inter"], "headline-lg": ["Plus Jakarta Sans"], "body-lg": ["Inter"], "headline-md": ["Plus Jakarta Sans"], "label-sm": ["Inter"], "label-md": ["Inter"], "headline-sm": ["Plus Jakarta Sans"], "data-mono-md": ["JetBrains Mono"], "headline-lg-mobile": ["Plus Jakarta Sans"] }, fontSize: { "data-mono-sm": ["11px", { lineHeight: "14px", fontWeight: "400" }], "headline-xl-mobile": ["28px", { lineHeight: "36px", fontWeight: "700" }], "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }], "headline-xl": ["36px", { lineHeight: "44px", fontWeight: "700" }], "data-mono-lg": ["18px", { lineHeight: "24px", fontWeight: "600" }], "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }], "headline-lg": ["28px", { lineHeight: "36px", fontWeight: "600" }], "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }], "headline-md": ["20px", { lineHeight: "28px", fontWeight: "600" }], "label-sm": ["11px", { lineHeight: "14px", fontWeight: "500" }], "label-md": ["12px", { lineHeight: "16px", fontWeight: "500" }], "headline-sm": ["16px", { lineHeight: "24px", fontWeight: "600" }], "data-mono-md": ["14px", { lineHeight: "18px", fontWeight: "500" }], "headline-lg-mobile": ["24px", { lineHeight: "32px", fontWeight: "600" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen selection:bg-primary-container selection:text-on-primary-container"><main class="flex-1 flex flex-col relative w-full pt-safe pb-safe bg-surface px-margin"><div class="flex flex-col w-full pb-10 space-y-lg">
+<!-- Screen Header & Context Switcher -->
+<div class="flex flex-col space-y-space-sm pt-2">
+<div class="flex items-center justify-between">
+<a href="{{DATA:SCREEN:SCREEN_8}}" class="inline-flex items-center space-x-1.5 font-data-mono-sm text-data-mono-sm text-primary tracking-widest uppercase hover:text-tertiary transition-colors"><span class="material-symbols-outlined text-base">arrow_back</span><span class="">Vangari Bhai • Feed</span></a>
+<div class="flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-surface-container-high text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-data-mono-sm text-data-mono-sm">Dhaka Municipal Grid</span>
+</div>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Circular Exchange Hub</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Post recyclable household lots or verify your collector credentials.</p>
+</div>
+<!-- Segmented Control Switcher -->
+<div class="p-1 rounded-xl bg-surface-container-lowest flex items-center relative" id="portal-switch-track">
+<button class="flex-1 py-2.5 px-3 rounded-lg font-headline-sm text-headline-sm transition-all duration-300 flex items-center justify-center space-x-2 bg-surface-container-high text-primary shadow-sm" id="tab-seller-btn" onclick="switchPortalTab('seller')">
+<span class="material-symbols-outlined text-lg">add_circle</span>
+<span class="truncate">Post Scrap Lot</span>
+</button>
+<button class="flex-1 py-2.5 px-3 rounded-lg font-headline-sm text-headline-sm transition-all duration-300 flex items-center justify-center space-x-2 text-on-surface-variant hover:text-on-surface" id="tab-kyc-btn" onclick="switchPortalTab('kyc')">
+<span class="material-symbols-outlined text-lg">verified_user</span>
+<span class="truncate">Collector KYC</span>
+</button>
+</div>
+<!-- SECTION 1: Seller Create Post Modal Flow -->
+<div class="flex flex-col space-y-space-md transition-opacity duration-300" id="section-seller-flow">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<span class="w-2 h-4 rounded-full bg-primary"></span>
+<h2 class="font-headline-md text-headline-md text-on-surface">1. Create New Recyclable Scrap Post</h2>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-data-mono-sm text-data-mono-sm">Instant Lot Listing</span>
+</div>
+<!-- Main Card Form -->
+<div class="rounded-xl bg-surface-container-low p-space-md shadow-xl flex flex-col space-y-space-md">
+<!-- Photo Upload Box -->
+<div class="flex flex-col space-y-space-sm">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface">Item Photos (Required)</label>
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">2 of 5 uploaded</span>
+</div>
+<!-- Privacy Stripping Trust Banner -->
+<div class="rounded-lg bg-surface-container px-3 py-2 flex items-center space-x-2">
+<span class="material-symbols-outlined text-secondary text-base">lock</span>
+<p class="font-data-mono-sm text-data-mono-sm text-secondary">
+            🔒 EXIF GPS Auto-Stripped for Privacy (cleanses metadata)
+          </p>
+</div>
+<!-- Previews & Upload Action Grid -->
+<div class="grid grid-cols-3 gap-2.5 pt-1">
+<!-- Upload Tile 1: Books -->
+<div class="relative group rounded-lg overflow-hidden bg-surface-container h-24 shadow-sm flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="A neatly stacked bundle of used university textbooks, school workbooks, and discarded paper waste bound with natural jute twine, high detail, studio lighting with obsidian accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALDeM7bhRLs3cnQ0WXpzm47ZU3VHXIRjOsdzWxdMxYds8fNPARX1vLwLa6pJF4f8XKBk3Ted-su7UPmjOk3jER7811w9b_wF28EIkldI3LfkPYDkcjEYzA5XTxHLdW15QTP-hznKUw0tBQDzTFJ-KlNDas-MakEcrHAzsvYOy4bN8E22Lk7BN7fHHPtF0-oSHDVeT4t_KgyaAIEmM_jfZSTOTwdrb01leA4_ZdoielzLeUR9xnnv6Vtw">
+<button class="absolute top-1 right-1 w-6 h-6 rounded-full bg-surface-dim/80 text-on-surface flex items-center justify-center shadow-md active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-xs">close</span>
+</button>
+<span class="absolute bottom-1 left-1.5 font-data-mono-sm text-data-mono-sm bg-surface-dim/80 text-on-surface-variant px-1 rounded">Paper</span>
+</div>
+<!-- Upload Tile 2: Copper Wire -->
+<div class="relative group rounded-lg overflow-hidden bg-surface-container h-24 shadow-sm flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Coils of cleaned scrap copper electrical wires, stripped metallic cable bundles shining under industrial work bench lighting with dark moody emerald ambient highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOHNiRS8biSs5tkFoFgOAivTB-UwYyW9woQIqboWY5JMH78AQtF243tBVb5bmn6AUNq8YqfAg7JS0yhxLOPznHxiVgd8KpHIHBR7mL3_IJYJrIZWsrtUzaivA4Yb3Xz6Hdr4o73Ski6JWKkRqBzsKeCPFTQso906IIUWEbAgzdjGTI-mTLj-WPlE-yizGg_uRkjfn_seqNp2TGnmkBNXC2yd37fkazUhETYJaKp_W0tN206wPfoCie-w">
+<button class="absolute top-1 right-1 w-6 h-6 rounded-full bg-surface-dim/80 text-on-surface flex items-center justify-center shadow-md active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-xs">close</span>
+</button>
+<span class="absolute bottom-1 left-1.5 font-data-mono-sm text-data-mono-sm bg-surface-dim/80 text-on-surface-variant px-1 rounded">Metal</span>
+</div>
+<!-- Add Photo Trigger -->
+<button class="rounded-lg bg-surface-container flex flex-col items-center justify-center space-y-1 h-24 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors active:scale-95">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-lg">add_a_photo</span>
+</div>
+<span class="font-label-sm text-label-sm text-center leading-tight">Add Photo<br>(1-5 max)</span>
+</button>
+</div>
+</div>
+<!-- Material Category Selection -->
+<div class="flex flex-col space-y-space-sm">
+<label class="font-label-md text-label-md text-on-surface">Select Material Classification</label>
+<div class="flex flex-wrap gap-2">
+<!-- Selected: Paper & Books -->
+<button class="flex items-center space-x-1.5 px-3 py-2 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-headline-sm shadow-md transition-transform active:scale-95">
+<span class="material-symbols-outlined text-base">menu_book</span>
+<span class="">📰 Paper &amp; Books</span>
+<span class="material-symbols-outlined text-sm">check</span>
+</button>
+<!-- Selected: Metal & Iron -->
+<button class="flex items-center space-x-1.5 px-3 py-2 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-headline-sm shadow-md transition-transform active:scale-95">
+<span class="material-symbols-outlined text-base">hardware</span>
+<span class="">🔩 Metal &amp; Iron</span>
+<span class="material-symbols-outlined text-sm">check</span>
+</button>
+<!-- Unselected: E-Waste -->
+<button class="flex items-center space-x-1.5 px-3 py-2 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface font-headline-sm text-headline-sm transition-transform active:scale-95">
+<span class="material-symbols-outlined text-base">devices</span>
+<span class="">💻 E-Waste</span>
+</button>
+<!-- Unselected: Plastics -->
+<button class="flex items-center space-x-1.5 px-3 py-2 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface font-headline-sm text-headline-sm transition-transform active:scale-95">
+<span class="material-symbols-outlined text-base">recycling</span>
+<span class="">🧴 Plastics</span>
+</button>
+<!-- Unselected: Batteries -->
+<button class="flex items-center space-x-1.5 px-3 py-2 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface font-headline-sm text-headline-sm transition-transform active:scale-95">
+<span class="material-symbols-outlined text-base">battery_charging_full</span>
+<span class="">🔋 Lead Batteries</span>
+</button>
+</div>
+</div>
+<!-- Weight Range Selector -->
+<div class="flex flex-col space-y-space-sm">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface">Estimated Net Weight (Scale certified)</label>
+<span class="font-data-mono-sm text-data-mono-sm text-primary">High Accuracy</span>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div class="px-3 py-2.5 rounded-lg bg-surface-container flex items-center justify-between text-on-surface-variant cursor-pointer">
+<span class="font-data-mono-md text-data-mono-md">1 - 5 kg</span>
+<span class="font-body-sm text-body-sm text-outline">Bagged</span>
+</div>
+<!-- Selected with glowing emerald treatment -->
+<div class="px-3 py-2.5 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-between shadow-lg cursor-pointer">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-base">check_circle</span>
+<span class="font-data-mono-md text-data-mono-md">5 - 20 kg</span>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-on-primary font-bold">Standard</span>
+</div>
+<div class="px-3 py-2.5 rounded-lg bg-surface-container flex items-center justify-between text-on-surface-variant cursor-pointer">
+<span class="font-data-mono-md text-data-mono-md">20 - 50 kg</span>
+<span class="font-body-sm text-body-sm text-outline">Rickshaw</span>
+</div>
+<div class="px-3 py-2.5 rounded-lg bg-surface-container flex items-center justify-between text-on-surface-variant cursor-pointer">
+<span class="font-data-mono-md text-data-mono-md">50 kg+</span>
+<span class="font-label-sm text-label-sm text-secondary">Bulk Haul</span>
+</div>
+</div>
+</div>
+<!-- Expected Payout & Live Market Hint -->
+<div class="flex flex-col space-y-1.5">
+<label class="font-label-md text-label-md text-on-surface">Target Seller Valuation</label>
+<div class="flex items-center rounded-lg bg-surface-container px-3 h-12">
+<span class="font-data-mono-lg text-data-mono-lg text-primary mr-2">৳</span>
+<input class="bg-transparent flex-1 font-data-mono-lg text-data-mono-lg text-on-surface focus:outline-none" placeholder="0.00" type="number" value="550">
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant uppercase">BDT Flat</span>
+</div>
+<div class="flex items-center space-x-1.5 pt-0.5">
+<span class="material-symbols-outlined text-tertiary text-sm">trending_up</span>
+<p class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">
+            Market avg: <span class="text-tertiary">৳ 520 - ৳ 600</span> based on today's Dhaka rates
+          </p>
+</div>
+</div>
+<!-- Eco-Telemetry Micro-Component -->
+<div class="rounded-lg bg-surface-container p-3 flex items-center justify-between">
+<div class="flex items-center space-x-2.5">
+<div class="w-8 h-8 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-base">eco</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface block">Environmental Yield</span>
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">Landfill diversion impact</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-data-mono-md text-data-mono-md text-primary font-bold">14.8 kg CO₂e</span>
+<span class="font-body-sm text-body-sm text-tertiary block">Offset Credited</span>
+</div>
+</div>
+<!-- Campaign Link Toggle -->
+<div class="rounded-lg bg-surface-container-high p-3 flex items-start justify-between space-x-3">
+<div class="flex space-x-2.5">
+<span class="material-symbols-outlined text-tertiary text-xl mt-0.5">campaign</span>
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface">Community Action Campaign</span>
+<p class="font-body-sm text-body-sm text-tertiary mt-0.5">
+              🌿 #Dhaka_EWaste_Week (+50 Eco-Points for Badda Ward)
+            </p>
+</div>
+</div>
+<button class="w-11 h-6 rounded-full bg-primary p-0.5 transition-colors duration-200 focus:outline-none flex items-center" id="campaign-toggle" onclick="toggleCampaign()">
+<div class="w-5 h-5 rounded-full bg-on-primary transform translate-x-5 transition-transform duration-200" id="campaign-switch-knob"></div>
+</button>
+</div>
+<!-- Neighborhood Location & Privacy Safeguard -->
+<div class="flex items-center justify-between px-3 py-2.5 rounded-lg bg-surface-container">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-secondary text-base">shield_person</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Neighborhood: Badda Ward 19</span>
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">House/apt address hidden until bid accepted</span>
+</div>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-secondary bg-surface-container-highest px-2 py-1 rounded">2.4 km radius</span>
+</div>
+<!-- Primary CTA Button -->
+<a href="{{DATA:SCREEN:SCREEN_4}}" class="w-full h-12 rounded-lg bg-primary-container hover:bg-tertiary text-on-primary-container font-headline-sm text-headline-sm flex items-center justify-center space-x-2 shadow-lg transition-transform active:scale-[0.99]"><span class="">Publish Scrap Post Free (বিজ্ঞাপন দিন)</span><span class="material-symbols-outlined text-lg">arrow_forward</span></a>
+</div>
+</div>
+<!-- SECTION 2: Collector Admin KYC & Verification Status -->
+<div class="flex flex-col space-y-space-md" id="section-kyc-flow">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<span class="w-2 h-4 rounded-full bg-secondary"></span>
+<h2 class="font-headline-md text-headline-md text-on-surface">2. Collector Admin KYC &amp; Verification Status</h2>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary font-data-mono-sm text-data-mono-sm">Authorized Badge</span>
+</div>
+<!-- Verified Status Master Card -->
+<div class="rounded-xl bg-surface-container-low p-space-md shadow-xl flex flex-col space-y-space-md">
+<!-- Verified Collector Status Hero Banner -->
+<div class="rounded-xl bg-surface-container p-space-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-center space-x-3">
+<div class="relative">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-highest flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Close up profile portrait of Kamal Hossain, a professional waste management specialist in Dhaka wearing a clean industrial green polo shirt against a slate dark urban background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZ6fEsc3bfrLmEZDi9C8sz7ysYD6ECxI2vVUVbdgfmbokeYJbIIqbhKKEQ5NavcVrAZ5CWHfRS0pF5-6OAq_RXfrEtXvDpDSLPui8GPYH7jMUcDarcKvLh1CZhVzNgqM_Rjdz3nY-9eHXckERjq23QMaPCV89vsEAHR9_kauNlLfWy6P7313PBOF9VPMMNh4lMxSCzEGFoZzylU0Jbaxpuxs1C2rxLuYTD_RQ9NEsJVvilNRInj6cTtA">
+</div>
+<span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-secondary flex items-center justify-center text-on-secondary shadow-md">
+<span class="material-symbols-outlined text-xs">verified</span>
+</span>
+</div>
+<div>
+<div class="flex items-center space-x-2">
+<span class="font-headline-sm text-headline-sm text-on-surface">Kamal Hossain</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary/15 text-secondary font-data-mono-sm text-data-mono-sm flex items-center space-x-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="">Verified Collector</span>
+</span>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">Municipal ID: #COL-88219 • Ward Tier 1</span>
+</div>
+</div>
+<div class="flex items-center space-x-3 self-end sm:self-auto">
+<div class="text-right">
+<span class="font-data-mono-sm text-data-mono-sm text-outline block">Trust Score</span>
+<span class="font-data-mono-md text-data-mono-md text-primary font-bold">99.8% (412 Hauls)</span>
+</div>
+</div>
+</div>
+<!-- Commercial Collector Advantage Callout -->
+<div class="rounded-lg bg-surface-container-high p-3.5 flex items-start space-x-3">
+<span class="material-symbols-outlined text-secondary text-xl mt-0.5">verified</span>
+<div class="flex flex-col space-y-1">
+<span class="font-headline-sm text-headline-sm text-secondary">Verified Collector Advantages Active</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Verified status unlocks direct phone contact with sellers, zero-fee bidding on 50kg+ bulk lots, and digital gate pass authorization for residential gated communities.
+          </p>
+</div>
+</div>
+<!-- Interactive 4-Step KYC Checklist -->
+<div class="flex flex-col space-y-2.5">
+<span class="font-label-md text-label-md text-on-surface">KYC Documentation &amp; Device Validation</span>
+<!-- Step 1: NID Scan -->
+<div class="rounded-lg bg-surface-container p-3 flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-full bg-primary-container/20 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">badge</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface block">1. National Smart NID Scan</span>
+<span class="font-data-mono-sm text-data-mono-sm text-primary">Dual-side smart card OCR verified ✓</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+</div>
+<!-- Step 2: Live Biometric Selfie -->
+<div class="rounded-lg bg-surface-container p-3 flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-full bg-primary-container/20 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">face</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface block">2. Live Biometric Liveness Selfie</span>
+<span class="font-data-mono-sm text-data-mono-sm text-primary">Face match 99.4% against NID record ✓</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+</div>
+<!-- Step 3: Local Operating Hub / Thana -->
+<div class="rounded-lg bg-surface-container p-3 flex flex-col space-y-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-full bg-primary-container/20 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">location_city</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface block">3. Local Operating Ward Hubs</span>
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">Assigned operating jurisdiction</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+</div>
+<!-- Hub Pills -->
+<div class="flex flex-wrap gap-1.5 pl-11">
+<span class="px-2 py-1 rounded bg-surface-container-high text-on-surface font-data-mono-sm text-data-mono-sm">Dhanmondi Ward 15</span>
+<span class="px-2 py-1 rounded bg-surface-container-high text-on-surface font-data-mono-sm text-data-mono-sm">Badda Hub</span>
+<span class="px-2 py-1 rounded bg-surface-container-high text-on-surface font-data-mono-sm text-data-mono-sm">Kalabagan</span>
+</div>
+</div>
+<!-- Step 4: Digital Scale Calibration Slip -->
+<div class="rounded-lg bg-surface-container p-3 flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-full bg-primary-container/20 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">scale</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface block">4. Digital Scale Calibration Slip</span>
+<span class="font-data-mono-sm text-data-mono-sm text-primary">DSCC Certified Digital Tag #SCL-908 ✓</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+</div>
+</div>
+<!-- Action Footer for KYC -->
+<div class="flex flex-col sm:flex-row gap-2 pt-1"><a href="{{DATA:SCREEN:SCREEN_8}}" class="flex-1 h-12 rounded-lg bg-surface-container hover:bg-surface-container-high text-secondary font-headline-sm text-headline-sm flex items-center justify-center space-x-2 transition-colors active:scale-[0.99]"><span class="material-symbols-outlined text-lg">sync</span><span class="">Update KYC Documents</span></a><a href="{{DATA:SCREEN:SCREEN_8}}" class="h-12 px-5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-headline-sm text-headline-sm flex items-center justify-center space-x-2 transition-colors active:scale-[0.99]"><span class="material-symbols-outlined text-lg">qr_code_2</span><span class="">Digital ID Card</span></a></div>
+</div>
+</div>
+</div>
+<script>
+  function switchPortalTab(target) {
+    const sellerBtn = document.getElementById('tab-seller-btn');
+    const kycBtn = document.getElementById('tab-kyc-btn');
+    const sellerFlow = document.getElementById('section-seller-flow');
+    const kycFlow = document.getElementById('section-kyc-flow');
+
+    if (target === 'seller') {
+      sellerBtn.className = "flex-1 py-2.5 px-3 rounded-lg font-headline-sm text-headline-sm transition-all duration-300 flex items-center justify-center space-x-2 bg-surface-container-high text-primary shadow-sm";
+      kycBtn.className = "flex-1 py-2.5 px-3 rounded-lg font-headline-sm text-headline-sm transition-all duration-300 flex items-center justify-center space-x-2 text-on-surface-variant hover:text-on-surface";
+      sellerFlow.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      kycBtn.className = "flex-1 py-2.5 px-3 rounded-lg font-headline-sm text-headline-sm transition-all duration-300 flex items-center justify-center space-x-2 bg-surface-container-high text-secondary shadow-sm";
+      sellerBtn.className = "flex-1 py-2.5 px-3 rounded-lg font-headline-sm text-headline-sm transition-all duration-300 flex items-center justify-center space-x-2 text-on-surface-variant hover:text-on-surface";
+      kycFlow.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  let campaignActive = true;
+  function toggleCampaign() {
+    campaignActive = !campaignActive;
+    const toggleBtn = document.getElementById('campaign-toggle');
+    const knob = document.getElementById('campaign-switch-knob');
+    if (campaignActive) {
+      toggleBtn.classList.remove('bg-surface-container-highest');
+      toggleBtn.classList.add('bg-primary');
+      knob.classList.remove('translate-x-0');
+      knob.classList.add('translate-x-5');
+    } else {
+      toggleBtn.classList.remove('bg-primary');
+      toggleBtn.classList.add('bg-surface-container-highest');
+      knob.classList.remove('translate-x-5');
+      knob.classList.add('translate-x-0');
+    }
+  }
+</script></main>
+
+</body></html>

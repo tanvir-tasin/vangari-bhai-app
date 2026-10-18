@@ -1,0 +1,402 @@
+<!DOCTYPE html><html class="dark" lang="en" style=""><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_stack" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-secondary-container": "#00374d", "secondary-container": "#00a6e0", "surface-variant": "#323634", "error": "#ffb4ab", "secondary-fixed-dim": "#7bd0ff", "outline": "#86948a", "on-tertiary-container": "#00422c", "on-primary": "#003824", "surface-container-highest": "#323634", "surface-container-lowest": "#0b0f0e", "surface-tint": "#4edea3", "inverse-on-surface": "#2d3130", "on-primary-fixed-variant": "#005236", "on-tertiary-fixed-variant": "#005137", "on-background": "#e0e3e1", "tertiary": "#45dfa4", "primary-fixed-dim": "#4edea3", "surface": "#101413", "on-primary-fixed": "#002113", "background": "#101413", "on-primary-container": "#00422b", "surface-dim": "#101413", "primary-fixed": "#6ffbbe", "on-secondary": "#00354a", "tertiary-container": "#00b982", "on-error": "#690005", "error-container": "#93000a", "secondary-fixed": "#c4e7ff", "on-tertiary": "#003825", "secondary": "#7bd0ff", "primary": "#4edea3", "on-tertiary-fixed": "#002114", "inverse-surface": "#e0e3e1", "surface-container-low": "#181c1b", "outline-variant": "#3c4a42", "primary-container": "#10b981", "tertiary-fixed": "#68fcbf", "inverse-primary": "#006c49", "surface-container": "#1c201f", "on-surface": "#e0e3e1", "on-error-container": "#ffdad6", "surface-bright": "#363a39", "on-surface-variant": "#bbcabf", "on-secondary-fixed": "#001e2c", "on-secondary-fixed-variant": "#004c69", "tertiary-fixed-dim": "#45dfa4", "surface-container-high": "#272b2a" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "gutter": "1rem", "space-xs": "0.25rem", "space-xl": "2rem", "space-md": "1rem", "space-sm": "0.5rem", "margin": "1rem", "margin-desktop": "2rem", "gutter-desktop": "1.5rem", "space-lg": "1.5rem", "margin-tablet": "1.5rem" }, fontFamily: { "body-sm": ["Inter"], "headline-xl-mobile": ["Plus Jakarta Sans"], "data-mono-md": ["JetBrains Mono"], "data-mono-sm": ["JetBrains Mono"], "headline-lg-mobile": ["Plus Jakarta Sans"], "label-sm": ["Inter"], "headline-sm": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "body-md": ["Inter"], "data-mono-lg": ["JetBrains Mono"], "headline-md": ["Plus Jakarta Sans"], "body-lg": ["Inter"], "headline-lg": ["Plus Jakarta Sans"], "label-md": ["Inter"] }, fontSize: { "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }], "headline-xl-mobile": ["28px", { lineHeight: "36px", fontWeight: "700" }], "data-mono-md": ["14px", { lineHeight: "18px", fontWeight: "500" }], "data-mono-sm": ["11px", { lineHeight: "14px", fontWeight: "400" }], "headline-lg-mobile": ["24px", { lineHeight: "32px", fontWeight: "600" }], "label-sm": ["11px", { lineHeight: "14px", fontWeight: "500" }], "headline-sm": ["16px", { lineHeight: "24px", fontWeight: "600" }], "headline-xl": ["36px", { lineHeight: "44px", fontWeight: "700" }], "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }], "data-mono-lg": ["18px", { lineHeight: "24px", fontWeight: "600" }], "headline-md": ["20px", { lineHeight: "28px", fontWeight: "600" }], "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }], "headline-lg": ["28px", { lineHeight: "36px", fontWeight: "600" }], "label-md": ["12px", { lineHeight: "16px", fontWeight: "500" }] } } } };</script><style>@layer base { html, body { width: 100%; margin: 0; padding: 0; background-color: #101413; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } } ::-webkit-scrollbar { display: none; }</style></head><body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Go back" class="w-11 h-11 -ml-2 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:scale-95 transition-all" onclick="history.back()"><span class="material-symbols-outlined text-2xl">arrow_back</span></button><img alt="Vangari Bhai Brand Mark" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WO65lGAIKestpn1rtpeTUaGGRJPfXDXjmuyPGw74WNM3UuaMv8RWu0tn5r1YuYT_TWuw3biMICzs44iIV09AYsdWmwqOPKMcRBw9Qr_XGcI26dPkVdt4i1ZgRszwTfZAB-VMsy_FrtDqWBmSpIvj2UaZEPyTeRIs8YJe5Ol8YVuwjeCHVLx1Dcj5MSOz-3GlZKK4rOfokxee2vLc4Dz3Lcs4yXMZbWTOkiQdZAYrkQbkE4TJLmsAx5cLuN"><h1 class="font-headline-md text-headline-md text-on-surface font-semibold tracking-tight truncate max-w-[180px]">Listing Detail</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Switch language" class="px-2 py-1 rounded-full bg-surface-container-high border border-outline-variant/40 hover:bg-surface-variant text-on-surface text-label-sm font-medium flex items-center gap-1 active:scale-95 transition-all"><span class="text-primary font-bold">EN</span><span class="text-on-surface-variant text-[10px]">/</span><span class="text-on-surface-variant hover:text-on-surface">বাংলা</span></button><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-outline/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0mncVrdj_6p7jndvlmP5nT5APcpYz7N_4dKYNKz901gsdM5mhqVBrffIHYSwdJ8SZCjr6b5XxOrRuTnKpeVWBous54VsxM-C0XVvC0tcZ31ePwjkoXl7kkGnw04m61zVmh2aiWtpPSTtqftJu0-yteqWEqTA6DxOuc0ZapwxjJbMbuQsIIyaJ0r49WGqig0GJ7P7MmZ-7iYx-IcgyC8afsTUHm6vDj1bHJkcIq_vZKxSQuwKXz_ak9A"></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-surface"><div class="flex flex-col w-full pb-32">
+<!-- Top Scrap Metadata & Seller Information -->
+<div class="px-margin pt-space-md flex flex-col gap-space-md">
+<!-- Seller Header Row -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="relative">
+<img class="w-11 h-11 rounded-full object-cover shadow-md" data-alt="Portrait photo of Rahim Chowdhury, a friendly Bangladeshi tech enthusiast smiling in natural daylight, wearing a neat casual polo shirt in Dhaka, warm cinematic lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8ERDyIPFpUJsaF67jbNXwgSuMEy6MnBap-LcVR1U-mAbTKdJcxDOP-jeXmCnQbdtM3nEn7uCtVio_-PXc60kmMSKQVVqpOgX7KbZXqiN7hW55yQPImMwswRgLQ-tZoda-AEC_txXV2Y0NtP6Y2cCTTbMuLMJPOACcnA2OBolffCMYhMkThKQTu1mdkCHD0RrbtLiUH-t5TlGAEvpvy85PFSqcnSfKVRhGY8BpM5DuPf03e_BIwWLMVA">
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-primary-container rounded-full flex items-center justify-center text-on-primary text-[9px] font-bold">✓</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">Rahim Chowdhury</span>
+<span class="font-label-sm text-label-sm text-primary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 flex-wrap">25m ago • Dhanmondi <span class="font-data-mono-sm text-data-mono-sm text-secondary">(1.4 km)</span></span>
+</div>
+</div>
+<!-- Live Deal Status Pill -->
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container/15 text-primary shadow-[0_0_12px_rgba(16,185,129,0.2)]">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-data-mono-sm text-data-mono-sm font-semibold tracking-wide uppercase">Available</span>
+</div>
+</div>
+<!-- Main Title -->
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-high/70 border border-outline-variant/30 text-on-surface-variant text-label-sm font-medium w-fit"><span class="material-symbols-outlined text-sm text-secondary">lock</span><span class="">🔒 Exact House/Road hidden until offer accepted</span></div><div class="flex flex-col gap-1">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-bold tracking-tight">
+        Bulk Computer Monitors, Copper Cables &amp; Old Circuit Boards
+      </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Decommissioned Dhanmondi IT office inventory. Clean grade motherboard batch, copper wire bundles, plus 3 vintage studio display units.
+      </p>
+</div>
+<!-- Monospace Spec Grid -->
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="bg-surface-container-high/80 backdrop-blur-md rounded-xl p-3 flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary text-base">
+<span class="material-symbols-outlined text-lg">scale</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Est. Weight</span>
+<span class="font-data-mono-md text-data-mono-md text-on-surface font-semibold truncate">18.5 kg</span>
+</div>
+</div>
+<div class="bg-surface-container-high/80 backdrop-blur-md rounded-xl p-3 flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-secondary text-base">
+<span class="material-symbols-outlined text-lg">memory</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Category</span>
+<span class="font-data-mono-md text-data-mono-md text-on-surface font-semibold truncate">E-Waste &amp; Metal</span>
+</div>
+</div>
+<div class="bg-surface-container-high/80 backdrop-blur-md rounded-xl p-3 flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary-fixed text-base">
+<span class="material-symbols-outlined text-lg">payments</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Expectation</span>
+<span class="font-data-mono-md text-data-mono-md text-primary font-bold truncate">৳ 1,400</span>
+</div>
+</div>
+<div class="bg-surface-container-high/80 backdrop-blur-md rounded-xl p-3 flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-secondary-fixed-dim text-base">
+<span class="material-symbols-outlined text-lg">door_front</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Logistics</span>
+<span class="font-data-mono-md text-data-mono-md text-on-surface font-semibold truncate">Ground Floor</span>
+</div>
+</div>
+</div>
+<!-- High-res Photo Carousel / Bento Gallery -->
+<div class="grid grid-cols-3 gap-space-xs rounded-xl overflow-hidden shadow-lg">
+<div class="col-span-2 relative h-48 bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="High-resolution close up photograph of stacked retro computer monitors and green printed circuit boards on a wooden palette in a modern workshop with moody cinematic green and dark tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFMicAk3grKHgCJosh2rd4rAo3I0P3WSqkngaVCRJLse-NifWElC0Cg8L6FJfEa5pNnzh76W6fsK7ZjPN99kTr9H38x6mHnWArXoA67QOu8i8S1nJVDmnRhGJk-kS3HVi4uArAsJVCH9P_cKfHwG5j92DoIlUL1cy4F3_DzrCXIu5zbhnWcfPxgB9rUlWzxqLIAjdtS5FGA6s9AT6cKhCqR-ZVpPD3eebT_v5bvj28xJJmvq-aoIU0Xg">
+<div class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur-sm">
+<span class="font-data-mono-sm text-data-mono-sm text-primary font-medium">3 Displays • Untested</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs h-48">
+<div class="relative h-1/2 bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="Close up photograph of coiled copper electrical wires and cables stripped and organized ready for scrap recycling, high detail metallic reflections on dark surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANfi5Rahl4mLbaMN5VuNHXQXqOotxwG1THL0igaS-w6yXvq5QowIIpqNSnLpz13oU86D1a-Rora5tGtuVsUK41h1lrrVlVOjVxn3GQTF7r7CkzqbjRDAgpSjBj42S5dCZ7BMXIOPKcgA1kjEnHeFB4yASkM_nlg2qGm15TiH3guOCMmSPch952N4vtwijJzRBTQGAaocdD0WHz5lhpd0LmbKqpUbc-oaR_0bCe3cAp5lef9yo6O9KmVQ">
+<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-surface-container-lowest/80 text-[10px] font-data-mono-sm text-on-surface">Cu Grade A</span>
+</div>
+<div class="relative h-1/2 bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="Pile of dismantled gold and green computer motherboard circuitry with electronic chips and transistors in a neat scrap inspection tray." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFjbYYmvDuiOX7filDcRmAMf_AC_hyTcWVFTeUaMWGtEn2h2Veqc_HYORm01hPXFanHAF9SmVSN1XXfmx8ywUYH0u9-DiczC5WrnCWsC6G1cSRJfT-vcNJjLjQODUA05eoBhuQQ5zjLXDrKIqd4_eAoPJRHi8QXriNs0REQI_uL2iLfgSiC_dWExhsTIhtZ9MNCea8jhoI3hy7UpL0iCJW-9HOSmuUynOUMZizH6HGFP_YVUjIyzEVGA">
+<span class="absolute inset-0 bg-surface-container-lowest/50 flex items-center justify-center font-data-mono-md text-data-mono-md text-on-surface font-semibold">+3 More</span>
+</div>
+</div>
+</div>
+<!-- Eco Telemetry Impact Micro-Component -->
+<div class="p-3 bg-surface-container-high/60 backdrop-blur-md rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-base">eco</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-medium">CO₂ Diversion Potential</span>
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">Urban e-waste recovery</span>
+</div>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-data-mono-lg text-data-mono-lg text-primary font-bold">29.4</span>
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">kg CO₂e</span>
+</div>
+</div>
+</div>
+<!-- Verified Collector Request Spotlight Section -->
+<div class="mt-space-lg px-margin flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-lg" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Active Collector Offer</h3>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-secondary bg-secondary-container/20 px-2 py-0.5 rounded-full font-medium">Priority Queue</span>
+</div>
+<!-- Trust Card with Cyan Ambient Highlight -->
+<div class="relative overflow-hidden rounded-2xl bg-surface-container-high/90 backdrop-blur-xl p-space-md shadow-[0_8px_32px_-4px_rgba(0,166,224,0.18)]">
+<!-- Glow ambient light gradient inside card -->
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-secondary-container/15 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex flex-col gap-space-sm relative z-10">
+<!-- Collector Persona Row -->
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2.5">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover shadow-sm" data-alt="Portrait of Kamal Hossain, an official licensed recycling collector with a warm smile wearing a clean neon safety utility vest, professional eco-logistics hero." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxRdhYWfGLui3HiUAHdCOpy7T1E2u-zMwmO2gz-teyOqjTZLN853wPXu4uDSd9lHzMkxdBrtpfQBHNuL6MgxmkC6W14CKVCbF79pmgBX5ureWlkiWWxDBBZLHHjiQzH7L8yUiyjTU9HWoH3uS5bns97f3xE0BWBxvtYVsoLgO9GL6f4c-bp4M-DOfwzJx0BYKB-hM9PCqokJNNeRw7mozk4mjlGkiAoaU1rn6PzX833wk5UTFcVsTvCA">
+<div class="absolute -bottom-1 -right-1 bg-secondary text-on-secondary rounded-full p-0.5 flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Kamal Hossain</span>
+<span class="px-1.5 py-0.5 bg-secondary-container/20 text-secondary rounded text-[10px] font-data-mono-sm font-semibold tracking-wider uppercase">Admin Verified</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-data-mono-sm text-data-mono-sm">
+<span class="text-amber-400 font-bold">★ 4.9</span>
+<span class="">•</span>
+<span class="">84 Pickups Completed</span>
+</div>
+</div>
+</div>
+<div class="text-right flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Bid Offer</span>
+<span class="font-data-mono-lg text-data-mono-lg text-primary font-bold">৳ 1,500</span>
+</div>
+</div>
+<!-- Proposed logistics quote -->
+<div class="bg-surface-container-lowest/70 rounded-xl p-3 flex flex-col gap-1.5">
+<div class="flex items-center gap-2 text-secondary">
+<span class="material-symbols-outlined text-base">local_shipping</span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">Arrival Proposal: Today @ 4:30 PM</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            “Will arrive with digital hanging scale &amp; electric trike van. Instant spot payment via bKash or cash upon weight verification.”
+          </p>
+</div>
+<!-- Action CTAs -->
+<div class="flex items-center gap-2 pt-1">
+<button class="flex-1 h-11 bg-primary text-on-primary font-headline-sm text-headline-sm font-bold rounded-xl flex items-center justify-center gap-1.5 shadow-[0_0_18px_rgba(16,185,129,0.35)] active:scale-95 transition-all" id="accept-deal-btn" onclick="triggerDealSuccess(this)">
+<span class="">Accept Request &amp; Chat</span>
+<span class="material-symbols-outlined text-lg">bolt</span>
+</button>
+<button class="h-11 px-4 bg-surface-container text-on-surface-variant font-label-md text-label-md font-medium rounded-xl hover:bg-surface-variant active:scale-95 transition-all">
+            Decline
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Public Neighborhood Comment & Negotiation Thread -->
+<div class="mt-space-lg px-margin flex flex-col gap-space-md">
+<!-- Thread Header & Filter Pill -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Public Discussion</h3>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-data-mono-sm text-data-mono-sm">6</span>
+</div>
+<!-- Segmented pill filter -->
+<div class="flex items-center bg-surface-container-low p-0.5 rounded-lg">
+<button class="px-2.5 py-1 text-xs font-medium rounded-md bg-surface-container-high text-on-surface transition-all" id="filter-all" onclick="filterComments('all')">All</button>
+<button class="px-2.5 py-1 text-xs font-medium rounded-md text-on-surface-variant hover:text-on-surface transition-all" id="filter-collectors" onclick="filterComments('collectors')">Collectors Only</button>
+</div>
+</div>
+<!-- Comment List -->
+<div class="flex flex-col gap-space-sm" id="comments-container">
+<!-- Comment 1: Verified Collector -->
+<div class="comment-item collector-type rounded-xl bg-surface-container-high/70 backdrop-blur-md p-space-md flex flex-col gap-2.5 shadow-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="Portrait photo of Tariqul Islam, an experienced scrap aggregator in Dhaka wearing glasses and an indigo casual shirt." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCER8n_BeNMLRc4nf0O-BYqbFwNEy1hVtD97vpaF8vOpQy7dCMz1fFOaum6jN_mHjOfjcsoBjUXbUl7PXuWnJFlB5Od6TsMKf6EhV3bqjf4W6QF1r48Qia8cXGcl1aTv7w5vt0ppl8TTTUwqKeoXJrKdtvzeUH6SYSRcSOWN3ystz5Nfvk-fJsec8SbV_iOfIlMQ2b5SUEUGlP4PgW9lTDlpk8GJKEvrOFS-n0z6V_4U77dcZqrhaWx8Q">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Tariqul Islam</span>
+<span class="flex items-center gap-0.5 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</span>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">★ 4.8 • 112 Pickups</span>
+</div>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">14m ago</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface pl-10">
+          Bhai, do you have the power cables and display adapters for these monitors as well? Ready to pick up this evening before 7 PM.
+        </p>
+<!-- Quick actions for Seller -->
+<div class="pl-10 flex items-center gap-2 pt-1">
+<button class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm hover:text-on-surface flex items-center gap-1 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-sm">chat_bubble_outline</span>
+<span class="">Reply</span>
+</button>
+<button class="px-3 py-1 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-semibold flex items-center gap-1 hover:bg-primary/20 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-sm">bolt</span>
+<span class="">Accept &amp; Start Deal</span>
+</button>
+</div>
+</div>
+<!-- Comment 2: Regular Community Neighbor -->
+<div class="comment-item community-type rounded-xl bg-surface-container/60 backdrop-blur-md p-space-md flex flex-col gap-2 shadow-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="Portrait photo of Tanvir Ahmed, a university student in Dhanmondi Dhaka, friendly candid outdoors lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4ZQRlwxcwof3CTTCrRKhsTSUU8G1as_iaU0R0z_oR9dxPam9WvFDZAsZSOHWZuTggUI6-tSVsq536dj8-Ec2ZuWpNjA2jBaYu_L23XYMtNQ7q_Nv1EgITvAy6T6BoltFSaoc_AKdjFA5EJd0MI1lJKvfVlDHZgy32Ove51d5Zn8IB1imjcRg44VdPMESvjBUsK5RuhZ2IdkSBBB_wjsMKUXqu-d5xbbj7yIOBhwZ6yYKDXQgu8Aui-A">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Tanvir Ahmed</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Neighbor • Block 9/A</span>
+</div>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">19m ago</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant pl-10">
+          Great initiative! If no collector takes the CRT monitors, please drop by Dhanmondi Tech Club Makerspace. We repurpose oscilloscope glass.
+        </p>
+<div class="pl-10 flex items-center gap-2">
+<button class="text-on-surface-variant font-label-sm text-label-sm hover:text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">favorite_border</span>
+<span class="">2 Cheers</span>
+</button>
+<span class="text-on-surface-variant text-xs">•</span>
+<button class="text-on-surface-variant font-label-sm text-label-sm hover:text-on-surface">Reply</button>
+</div>
+</div>
+<!-- Comment 3: Verified Collector with Instant Bid -->
+<div class="comment-item collector-type rounded-xl bg-surface-container-high/70 backdrop-blur-md p-space-md flex flex-col gap-2.5 shadow-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="Portrait of Babul Mia, a sharp street-smart scrap trading entrepreneur in Dhaka wearing a cap, dusk market background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1No1xsIlReCsDsN5u3k-wKuK-MLnC2cMwAumF288-sQ-VGscNI6oSAKDO3QhMnlrPJenntWGq3LP-s0Tu6b8YtR8HCRF9qel_wB1lLzJk2QPPsY0uhtm3OcJ-O_--00PEnJN3zzQV2Kz9cvfY6ecJlPj6_dAlhOqDnPDxObnaW361pl9cUx8DiQEGz-M4MFYOET8JGa4E1OGQy9iqZiCDMK1ljHofN8o2O9jXN_sWhnxCGv6J2fLgUA">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Babul Mia</span>
+<span class="flex items-center gap-0.5 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</span>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">★ 4.7 • 65 Pickups</span>
+</div>
+</div>
+<div class="flex items-center gap-1 px-2 py-0.5 rounded bg-primary-container/20 text-primary font-data-mono-sm text-data-mono-sm font-bold">
+            ৳ 1,350 Cash
+          </div>
+</div>
+<p class="font-body-md text-body-md text-on-surface pl-10">
+          Offer ৳1,350 cash on spot. Can come within 30 minutes with electronic scale. Let me know if Kamal does not pick up.
+        </p>
+<div class="pl-10 flex items-center gap-2 pt-1">
+<button class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm hover:text-on-surface flex items-center gap-1 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-sm">chat_bubble_outline</span>
+<span class="">Reply</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Floating Interactive Action Bar -->
+<div class="fixed bottom-0 inset-x-0 bg-surface/90 backdrop-blur-2xl px-margin py-3 pb-safe flex flex-col gap-2 shadow-[0_-8px_30px_rgba(0,0,0,0.7)] z-40">
+<!-- Inline Comment / Fast Question Field -->
+<div class="flex items-center gap-2 bg-surface-container-high rounded-full px-3 py-1.5 focus-within:ring-1 focus-within:ring-primary transition-all">
+<button class="text-on-surface-variant hover:text-on-surface p-1 flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">attach_file</span>
+</button>
+<button aria-label="Record voice note / অডিও বার্তা" title="Record voice note / অডিও বার্তা" class="text-on-surface-variant hover:text-primary active:scale-90 p-1 flex items-center justify-center transition-all"><span class="material-symbols-outlined text-xl">mic</span></button><input class="bg-transparent flex-1 text-on-surface font-body-md text-body-md placeholder:text-on-surface-variant/60 focus:outline-none" id="comment-input" placeholder="Ask question or make public offer..." type="text">
+<button class="w-8 h-8 rounded-full bg-primary/20 text-primary hover:bg-primary hover:text-on-primary flex items-center justify-center active:scale-90 transition-all" onclick="postComment()">
+<span class="material-symbols-outlined text-base">send</span>
+</button>
+</div>
+<!-- Primary Action for Collectors / Inquirers -->
+<div class="flex items-center gap-2">
+<button class="flex-1 h-12 bg-secondary-container text-on-secondary-container rounded-xl font-headline-sm text-headline-sm font-bold flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(0,166,224,0.3)] active:scale-98 transition-all" onclick="openCollectorModal()">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">handshake</span>
+<span class="">Send Formal Pickup Request</span>
+</button>
+<button class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-on-surface active:scale-95 transition-all">
+<span class="material-symbols-outlined text-xl">bookmark_border</span>
+</button>
+</div>
+</div>
+<!-- Interactive Sheet / Modal Simulation for Collector Request -->
+<div class="fixed inset-0 bg-surface-container-lowest/80 backdrop-blur-sm z-50 hidden flex items-end justify-center" id="collector-modal">
+<div class="w-full max-w-lg bg-surface-container-high rounded-t-3xl p-margin flex flex-col gap-space-md shadow-2xl animate-in slide-in-from-bottom duration-200">
+<div class="w-12 h-1 bg-surface-variant rounded-full mx-auto"></div>
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">Formal Pickup Bid</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Guaranteed escrow lock via Vangari Bhai platform</p>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface" onclick="closeCollectorModal()">
+<span class="material-symbols-outlined text-base">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-space-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Your Price Offer (৳)</label>
+<div class="relative flex items-center">
+<span class="absolute left-3 font-data-mono-md text-data-mono-md text-primary font-bold">৳</span>
+<input class="w-full h-12 bg-surface-container-lowest rounded-xl pl-8 pr-16 font-data-mono-lg text-data-mono-lg text-on-surface focus:outline-none focus:ring-1 focus:ring-primary" type="number" value="1450">
+<span class="absolute right-3 font-data-mono-sm text-data-mono-sm text-on-surface-variant">BDT</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Proposed Pickup Time</label>
+<div class="grid grid-cols-2 gap-2">
+<button class="py-2.5 px-3 rounded-xl bg-surface-container-lowest text-primary font-data-mono-sm text-data-mono-sm text-left font-medium ring-1 ring-primary/40">Today, 5:00 PM</button>
+<button class="py-2.5 px-3 rounded-xl bg-surface-container-lowest text-on-surface-variant font-data-mono-sm text-data-mono-sm text-left font-medium">Tomorrow Morning</button>
+</div>
+</div>
+<button class="w-full h-12 bg-primary text-on-primary font-headline-sm text-headline-sm font-bold rounded-xl flex items-center justify-center gap-1.5 shadow-lg active:scale-95 transition-all" onclick="submitBid()">
+<span class="">Confirm &amp; Transmit Request</span>
+<span class="material-symbols-outlined text-lg">send</span>
+</button>
+</div>
+</div>
+<script>
+    function filterComments(type) {
+      const allBtn = document.getElementById('filter-all');
+      const collBtn = document.getElementById('filter-collectors');
+      const communityItems = document.querySelectorAll('.community-type');
+
+      if (type === 'collectors') {
+        collBtn.className = 'px-2.5 py-1 text-xs font-medium rounded-md bg-surface-container-high text-on-surface transition-all';
+        allBtn.className = 'px-2.5 py-1 text-xs font-medium rounded-md text-on-surface-variant hover:text-on-surface transition-all';
+        communityItems.forEach(el => el.classList.add('hidden'));
+      } else {
+        allBtn.className = 'px-2.5 py-1 text-xs font-medium rounded-md bg-surface-container-high text-on-surface transition-all';
+        collBtn.className = 'px-2.5 py-1 text-xs font-medium rounded-md text-on-surface-variant hover:text-on-surface transition-all';
+        communityItems.forEach(el => el.classList.remove('hidden'));
+      }
+    }
+
+    function triggerDealSuccess(button) {
+      button.innerHTML = '<span>Deal Locked! Connecting...</span><span class="material-symbols-outlined text-lg animate-spin">sync</span>';
+      button.classList.remove('bg-primary');
+      button.classList.add('bg-tertiary-container');
+      setTimeout(() => {
+        button.innerHTML = '<span>Direct Chat Open</span><span class="material-symbols-outlined text-lg">check_circle</span>';
+      }, 1200);
+    }
+
+    function openCollectorModal() {
+      const modal = document.getElementById('collector-modal');
+      modal.classList.remove('hidden');
+    }
+
+    function closeCollectorModal() {
+      const modal = document.getElementById('collector-modal');
+      modal.classList.add('hidden');
+    }
+
+    function submitBid() {
+      closeCollectorModal();
+      alert('Formal Pickup Request Sent with ৳1,450 Escrow Lock.');
+    }
+
+    function postComment() {
+      const input = document.getElementById('comment-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const container = document.getElementById('comments-container');
+      const newComment = document.createElement('div');
+      newComment.className = 'comment-item community-type rounded-xl bg-surface-container/80 backdrop-blur-md p-space-md flex flex-col gap-2 shadow-sm animate-fade-in';
+      newComment.innerHTML = `
+        <div class="flex items-start justify-between">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-full bg-primary-container/30 text-primary flex items-center justify-center font-bold text-xs">YOU</div>
+            <div class="flex flex-col">
+              <span class="font-label-md text-label-md font-semibold text-on-surface">You (Dhanmondi Resident)</span>
+              <span class="font-label-sm text-label-sm text-on-surface-variant">Just now</span>
+            </div>
+          </div>
+        </div>
+        <p class="font-body-md text-body-md text-on-surface pl-10">${text}</p>
+      `;
+      container.prepend(newComment);
+      input.value = '';
+    }
+  </script>
+</div></main>
+
+</body></html>

@@ -1,0 +1,403 @@
+<!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_blank" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "tertiary-fixed-dim": "#45dfa4", "on-error": "#690005", "on-tertiary-fixed-variant": "#005137", "on-tertiary-fixed": "#002114", "primary-fixed-dim": "#4edea3", "on-primary-fixed-variant": "#005236", "outline": "#86948a", "on-primary-fixed": "#002113", "surface-container": "#1c201f", "on-tertiary": "#003825", "surface-variant": "#323634", "surface": "#101413", "error": "#ffb4ab", "surface-tint": "#4edea3", "primary": "#4edea3", "inverse-primary": "#006c49", "secondary-fixed-dim": "#7bd0ff", "on-surface": "#e0e3e1", "background": "#101413", "on-surface-variant": "#bbcabf", "on-secondary-fixed-variant": "#004c69", "on-background": "#e0e3e1", "on-secondary": "#00354a", "on-secondary-container": "#00374d", "outline-variant": "#3c4a42", "surface-container-lowest": "#0b0f0e", "error-container": "#93000a", "tertiary-fixed": "#68fcbf", "secondary-fixed": "#c4e7ff", "surface-container-high": "#272b2a", "primary-container": "#10b981", "on-tertiary-container": "#00422c", "on-primary-container": "#00422b", "tertiary": "#45dfa4", "primary-fixed": "#6ffbbe", "on-error-container": "#ffdad6", "on-secondary-fixed": "#001e2c", "surface-container-low": "#181c1b", "secondary": "#7bd0ff", "tertiary-container": "#00b982", "inverse-on-surface": "#2d3130", "surface-bright": "#363a39", "on-primary": "#003824", "inverse-surface": "#e0e3e1", "secondary-container": "#00a6e0", "surface-dim": "#101413", "surface-container-highest": "#323634" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin-tablet": "1.5rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "margin": "1rem", "space-lg": "1.5rem", "margin-desktop": "2rem", "gutter-desktop": "1.5rem", "space-xl": "2rem", "gutter": "1rem", "space-md": "1rem" }, "fontFamily": { "headline-md": ["Plus Jakarta Sans"], "data-mono-lg": ["JetBrains Mono"], "headline-xl-mobile": ["Plus Jakarta Sans"], "label-sm": ["Inter"], "headline-lg": ["Plus Jakarta Sans"], "body-sm": ["Inter"], "headline-sm": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "body-md": ["Inter"], "data-mono-sm": ["JetBrains Mono"], "body-lg": ["Inter"], "label-md": ["Inter"], "data-mono-md": ["JetBrains Mono"] }, "fontSize": { "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}], "data-mono-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}], "headline-xl-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}], "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}], "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}], "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}], "headline-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}], "headline-xl": ["36px", {"lineHeight": "44px", "fontWeight": "700"}], "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}], "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}], "data-mono-sm": ["11px", {"lineHeight": "14px", "fontWeight": "400"}], "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}], "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}], "data-mono-md": ["14px", {"lineHeight": "18px", "fontWeight": "500"}] } } } };</script><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen"><main class="flex flex-col relative w-full min-h-screen bg-surface"><div class="flex flex-col w-full px-margin pb-space-xl">
+<!-- Top Bar / Sub-Navigation -->
+<div class="flex items-center justify-between py-space-sm">
+<a aria-label="Go Back" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors" href="{{DATA:SCREEN:SCREEN_8}}"><span class="material-symbols-outlined text-[20px]">arrow_back</span></a>
+<!-- Language Selector Pill -->
+<div class="inline-flex items-center p-1 bg-surface-container-low rounded-full">
+<button class="px-3 py-1 rounded-full text-label-sm font-label-sm bg-primary-container text-on-primary-container transition-all" id="lang-en" type="button">
+        EN
+      </button>
+<button class="px-3 py-1 rounded-full text-label-sm font-label-sm text-on-surface-variant hover:text-on-surface transition-all" id="lang-bn" type="button">
+        বাংলা
+      </button>
+</div>
+</div>
+<!-- Brand Identity Hero -->
+<div class="flex flex-col items-center text-center mt-space-md mb-space-lg">
+<!-- Glowing Brand Icon Mark -->
+<div class="relative w-16 h-16 rounded-2xl bg-surface-container-high flex items-center justify-center mb-space-md shadow-[0_0_24px_-4px_rgba(16,185,129,0.35)]">
+<div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">recycling</span>
+</div>
+<div class="absolute -top-1 -right-1 w-4 h-4 bg-secondary rounded-full flex items-center justify-center shadow-[0_0_8px_rgba(123,208,255,0.7)]">
+<span class="material-symbols-outlined text-[10px] text-on-secondary font-bold">bolt</span>
+</div>
+</div>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-high text-primary text-label-sm font-label-sm mb-space-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span class="">Dhaka Live Circular Exchange</span>
+</div>
+<h1 class="text-headline-lg-mobile font-headline-lg-mobile text-on-surface tracking-tight" id="hero-title">
+      Welcome Back
+    </h1>
+<p class="text-body-sm font-body-sm text-on-surface-variant max-w-[280px] mt-1" id="hero-subtitle">
+      Login to trade scrap metals, paper &amp; e-waste in your Dhaka ward
+    </p>
+</div>
+<!-- Role Segment Selector -->
+<div class="bg-surface-container-lowest p-1.5 rounded-2xl mb-space-lg flex flex-col gap-1.5">
+<div class="grid grid-cols-2 gap-1.5">
+<!-- Seller Option -->
+<button class="role-selector-btn flex flex-col p-3 rounded-xl bg-surface-container text-left transition-all" id="role-seller-btn" type="button">
+<div class="flex items-center justify-between w-full mb-1">
+<span class="material-symbols-outlined text-[20px] text-primary" style="font-variation-settings: 'FILL' 1;">home_pin</span>
+<span class="w-4 h-4 rounded-full bg-primary flex items-center justify-center" id="seller-radio-indicator">
+<span class="w-1.5 h-1.5 rounded-full bg-surface"></span>
+</span>
+</div>
+<span class="text-headline-sm font-headline-sm text-on-surface leading-tight">Household</span>
+<span class="text-label-sm font-label-sm text-primary">বাসা-বাড়ির বিক্রেতা</span>
+<span class="text-data-mono-sm font-data-mono-sm text-on-surface-variant mt-1">Paper, Metal &amp; AC</span>
+</button>
+<!-- Collector Option -->
+<button class="role-selector-btn flex flex-col p-3 rounded-xl bg-surface-container-low text-left opacity-75 hover:opacity-100 transition-all" id="role-collector-btn" type="button">
+<div class="flex items-center justify-between w-full mb-1">
+<span class="material-symbols-outlined text-[20px] text-secondary" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="w-4 h-4 rounded-full bg-surface-container-highest flex items-center justify-center" id="collector-radio-indicator">
+<span class="w-1.5 h-1.5 rounded-full bg-transparent"></span>
+</span>
+</div>
+<span class="text-headline-sm font-headline-sm text-on-surface leading-tight">Collector</span>
+<span class="text-label-sm font-label-sm text-secondary">ভাঙ্গারি ব্যবসায়ী</span>
+<span class="text-data-mono-sm font-data-mono-sm text-on-surface-variant mt-1">NID Verified Buyer</span>
+</button>
+</div>
+<!-- Active Role Subtitle Banner -->
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container text-label-sm font-label-sm text-on-surface-variant" id="role-status-pill">
+<span class="material-symbols-outlined text-[16px] text-primary">eco</span>
+<span id="role-status-text" class="">Posting recyclables: Free instant weight quote in Mirpur &amp; Gulshan</span>
+</div>
+</div>
+<!-- Authentication Form -->
+<div class="bg-surface-container-low rounded-2xl p-space-md mb-space-md shadow-md">
+<div class="flex items-center justify-between mb-space-xs">
+<label class="text-label-md font-label-md text-on-surface" for="phone-input">
+        Mobile Phone Number
+      </label>
+<span class="text-data-mono-sm font-data-mono-sm text-on-surface-variant">
+        10 digits
+      </span>
+</div>
+<!-- Bangladeshi Phone Input Group -->
+<div class="flex items-stretch rounded-xl bg-surface-container overflow-hidden mb-2">
+<!-- Fixed BD Flag & Prefix -->
+<div class="flex items-center gap-1.5 px-3 py-3 bg-surface-container-high text-on-surface select-none">
+<span class="text-[18px]">🇧🇩</span>
+<span class="text-data-mono-md font-data-mono-md text-on-surface font-semibold tracking-wide">+880</span>
+</div>
+<!-- Input Field -->
+<div class="relative flex-1 flex items-center">
+<input class="w-full h-full bg-transparent px-3 text-data-mono-md font-data-mono-md text-on-surface placeholder:text-outline focus:outline-none" id="phone-input" inputmode="numeric" maxlength="10" pattern="[0-9]*" placeholder="1712 345678" type="tel">
+<button class="hidden absolute right-3 w-5 h-5 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center" id="clear-phone-btn" type="button">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant mb-space-lg px-1">
+<span class="flex items-center gap-1 text-data-mono-sm font-data-mono-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+        Zero OTP SMS charges
+      </span>
+<span class="text-data-mono-sm font-data-mono-sm text-outline" id="operator-hint">GP / BL / Robi / Airtel</span>
+</div>
+<!-- Primary Action: Send OTP -->
+<button class="w-full h-12 rounded-xl bg-primary-container text-on-primary-container font-headline-sm text-headline-sm flex items-center justify-center gap-2 hover:bg-tertiary-container active:scale-[0.98] transition-all shadow-[0_0_18px_rgba(16,185,129,0.3)] cursor-pointer" id="send-otp-btn" type="button" onclick="window.location.href='{{DATA:SCREEN:SCREEN_8}}'">
+<span class="material-symbols-outlined text-[20px]">sms</span>
+<span id="btn-text" class="">Send OTP Code • ওটিপি পাঠান</span>
+</button>
+<!-- Alternative Login Method -->
+<div class="mt-space-md pt-space-sm flex flex-col items-center">
+<button class="inline-flex items-center gap-1.5 text-label-md font-label-md text-on-surface-variant hover:text-primary transition-colors" id="toggle-pin-btn" type="button" onclick="window.location.href='{{DATA:SCREEN:SCREEN_8}}'">
+<span class="material-symbols-outlined text-[16px]">dialpad</span>
+<span class="">Login with 4-digit PIN instead</span>
+</button>
+<!-- Hidden PIN Container for toggle -->
+<div class="hidden w-full mt-3 flex-col items-center" id="pin-container">
+<div class="flex gap-2 justify-center my-2">
+<input class="pin-digit w-11 h-12 text-center rounded-lg bg-surface-container text-data-mono-lg font-data-mono-lg text-primary focus:outline-none" inputmode="numeric" maxlength="1" type="password">
+<input class="pin-digit w-11 h-12 text-center rounded-lg bg-surface-container text-data-mono-lg font-data-mono-lg text-primary focus:outline-none" inputmode="numeric" maxlength="1" type="password">
+<input class="pin-digit w-11 h-12 text-center rounded-lg bg-surface-container text-data-mono-lg font-data-mono-lg text-primary focus:outline-none" inputmode="numeric" maxlength="1" type="password">
+<input class="pin-digit w-11 h-12 text-center rounded-lg bg-surface-container text-data-mono-lg font-data-mono-lg text-primary focus:outline-none" inputmode="numeric" maxlength="1" type="password">
+</div>
+<button class="w-full mt-2 h-10 rounded-lg bg-surface-container-high text-on-surface text-label-md font-label-md hover:bg-surface-bright transition-colors" type="button">
+          Verify PIN
+        </button>
+</div>
+</div>
+</div>
+<!-- Quick Demo / Persona Auto-fill Chips -->
+<div class="flex flex-col gap-2 mb-space-lg">
+<div class="flex items-center gap-1.5 px-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary">bolt</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Quick Test Accounts (Click to Fill)</span>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<!-- Seller Chip -->
+<button class="flex items-center gap-2 p-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high active:scale-95 transition-all text-left" id="demo-seller-chip" type="button" onclick="window.location.href='{{DATA:SCREEN:SCREEN_8}}'">
+<div class="w-8 h-8 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="text-label-sm font-label-sm text-on-surface truncate">Seller Rahim</div>
+<div class="text-data-mono-sm font-data-mono-sm text-on-surface-variant truncate">01711-234567</div>
+</div>
+</button>
+<!-- Collector Chip -->
+<button class="flex items-center gap-2 p-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high active:scale-95 transition-all text-left" id="demo-collector-chip" type="button" onclick="window.location.href='{{DATA:SCREEN:SCREEN_8}}'">
+<div class="w-8 h-8 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="text-label-sm font-label-sm text-secondary truncate">Collector Kamal</div>
+<div class="text-data-mono-sm font-data-mono-sm text-on-surface-variant truncate">01822-987654</div>
+</div>
+</button>
+</div>
+</div>
+<!-- Trust & Verification Notice (Dynamic based on selected role) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-sm mb-space-lg flex items-start gap-3" id="trust-notice-card">
+<div class="w-8 h-8 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">shield</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="text-label-md font-label-md text-secondary-fixed-dim">Dhaka Scrap Trust Guarantee</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5" id="trust-notice-body">
+        Collectors must be Admin-Verified with verified NID &amp; weighing scale calibration to unlock phone calls and dispatch pickers.
+      </p>
+</div>
+</div>
+<!-- Bottom Visual: Live District Activity Token -->
+<div class="bg-surface-container rounded-xl p-3 mb-space-lg flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">scale</span>
+</div>
+<div>
+<div class="text-label-sm font-label-sm text-on-surface">Today's Avg Copper Scrap</div>
+<div class="text-data-mono-md font-data-mono-md text-primary">৳845 / kg <span class="text-data-mono-sm text-tertiary font-normal">▲ 3.2%</span></div>
+</div>
+</div>
+<div class="text-right">
+<div class="text-data-mono-sm font-data-mono-sm text-on-surface-variant">Dhanmondi • Ward 15</div>
+<div class="text-label-sm font-label-sm text-secondary">31 Pickups Active</div>
+</div>
+</div>
+<!-- Bottom Footer Registration & Compliance -->
+<div class="flex flex-col items-center text-center mt-auto">
+<div class="text-body-md font-body-md text-on-surface-variant mb-space-sm">
+      Don't have an account? 
+      <a class="text-primary font-headline-sm hover:underline ml-1" href="{{DATA:SCREEN:SCREEN_13}}">
+        Sign Up Free
+      </a>
+</div>
+<!-- Micro Badges -->
+<div class="flex items-center justify-center flex-wrap gap-x-3 gap-y-1 text-data-mono-sm font-data-mono-sm text-outline">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary">verified_user</span>
+        DSCC Registered
+      </span>
+<span class="">•</span>
+<span class="">100% Secure</span>
+<span class="">•</span>
+<span class="">Zero Spam Calls</span>
+</div>
+</div>
+</div>
+<script>
+  (function initLoginPage() {
+    let currentRole = 'seller';
+    let currentLang = 'en';
+
+    const phoneInput = document.getElementById('phone-input');
+    const clearBtn = document.getElementById('clear-phone-btn');
+    const roleSellerBtn = document.getElementById('role-seller-btn');
+    const roleCollectorBtn = document.getElementById('role-collector-btn');
+    const sellerIndicator = document.getElementById('seller-radio-indicator');
+    const collectorIndicator = document.getElementById('collector-radio-indicator');
+    const roleStatusText = document.getElementById('role-status-text');
+    const trustNoticeBody = document.getElementById('trust-notice-body');
+    const demoSellerChip = document.getElementById('demo-seller-chip');
+    const demoCollectorChip = document.getElementById('demo-collector-chip');
+    const togglePinBtn = document.getElementById('toggle-pin-btn');
+    const pinContainer = document.getElementById('pin-container');
+    const sendOtpBtn = document.getElementById('send-otp-btn');
+    const btnText = document.getElementById('btn-text');
+    const langEnBtn = document.getElementById('lang-en');
+    const langBnBtn = document.getElementById('lang-bn');
+    const heroTitle = document.getElementById('hero-title');
+    const heroSubtitle = document.getElementById('hero-subtitle');
+
+    // Phone input clear button toggle & formatting
+    phoneInput.addEventListener('input', (e) => {
+      // Remove any non-digit
+      let value = e.target.value.replace(/\D/g, '');
+      e.target.value = value;
+      if (value.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+    });
+
+    clearBtn.addEventListener('click', () => {
+      phoneInput.value = '';
+      clearBtn.classList.add('hidden');
+      phoneInput.focus();
+    });
+
+    // Role switching
+    function setRole(role) {
+      currentRole = role;
+      if (role === 'seller') {
+        roleSellerBtn.classList.remove('bg-surface-container-low', 'opacity-75');
+        roleSellerBtn.classList.add('bg-surface-container', 'opacity-100');
+        sellerIndicator.className = 'w-4 h-4 rounded-full bg-primary flex items-center justify-center';
+        sellerIndicator.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-surface"></span>';
+
+        roleCollectorBtn.classList.add('bg-surface-container-low', 'opacity-75');
+        roleCollectorBtn.classList.remove('bg-surface-container', 'opacity-100');
+        collectorIndicator.className = 'w-4 h-4 rounded-full bg-surface-container-highest flex items-center justify-center';
+        collectorIndicator.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-transparent"></span>';
+
+        roleStatusText.textContent = currentLang === 'en' 
+          ? 'Posting recyclables: Free instant weight quote in Mirpur & Gulshan' 
+          : 'রিসাইকেল পণ্য বিক্রি: মিরপুর ও গুলশানে বিনামূল্যে ওজন যাচাই';
+        
+        trustNoticeBody.textContent = currentLang === 'en'
+          ? 'Household accounts enjoy verified doorstep weighing, instant bKash/Nagad cash payout, and direct scrap picker matching.'
+          : 'বাসা-বাড়ির বিক্রেতারা পাচ্ছেন ডিজিটাল পাল্লায় নিখুঁত ওজন এবং বিকাশ/নগদে তাৎক্ষণিক ক্যাশ পেমেন্ট।';
+      } else {
+        roleCollectorBtn.classList.remove('bg-surface-container-low', 'opacity-75');
+        roleCollectorBtn.classList.add('bg-surface-container', 'opacity-100');
+        collectorIndicator.className = 'w-4 h-4 rounded-full bg-secondary flex items-center justify-center';
+        collectorIndicator.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-surface"></span>';
+
+        roleSellerBtn.classList.add('bg-surface-container-low', 'opacity-75');
+        roleSellerBtn.classList.remove('bg-surface-container', 'opacity-100');
+        sellerIndicator.className = 'w-4 h-4 rounded-full bg-surface-container-highest flex items-center justify-center';
+        sellerIndicator.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-transparent"></span>';
+
+        roleStatusText.textContent = currentLang === 'en'
+          ? 'Commercial buyer portal: Unlock verified NID listings and route dispatch'
+          : 'ভাঙ্গারি ক্রেতা পোর্টাল: ভেরিফাইড লট ও সরাসরি কল সুবিধা আনলক করুন';
+        
+        trustNoticeBody.textContent = currentLang === 'en'
+          ? 'Collectors must be Admin-Verified with verified NID & weighing scale calibration to unlock phone calls and dispatch pickers.'
+          : 'ভাঙ্গারি ক্রেতাদের দরদাম করতে ও সরাসরি কল করতে এনআইডি (NID) ও ট্রেড লাইসেন্স ভেরিফিকেশন বাধ্যতামূলক।';
+      }
+    }
+
+    roleSellerBtn.addEventListener('click', () => setRole('seller'));
+    roleCollectorBtn.addEventListener('click', () => setRole('collector'));
+
+    // Demo chip autofill
+    demoSellerChip.addEventListener('click', () => {
+      setRole('seller');
+      phoneInput.value = '1711234567';
+      clearBtn.classList.remove('hidden');
+      phoneInput.focus();
+    });
+
+    demoCollectorChip.addEventListener('click', () => {
+      setRole('collector');
+      phoneInput.value = '1822987654';
+      clearBtn.classList.remove('hidden');
+      phoneInput.focus();
+    });
+
+    // Toggle 4-digit PIN view
+    togglePinBtn.addEventListener('click', () => {
+      const isHidden = pinContainer.classList.contains('hidden');
+      if (isHidden) {
+        pinContainer.classList.remove('hidden');
+        pinContainer.classList.add('flex');
+        const firstPin = pinContainer.querySelector('.pin-digit');
+        if (firstPin) firstPin.focus();
+      } else {
+        pinContainer.classList.add('hidden');
+        pinContainer.classList.remove('flex');
+      }
+    });
+
+    // Auto-advance PIN digit inputs
+    const pinDigits = document.querySelectorAll('.pin-digit');
+    pinDigits.forEach((digitInput, idx) => {
+      digitInput.addEventListener('input', (e) => {
+        if (e.target.value.length === 1 && idx < pinDigits.length - 1) {
+          pinDigits[idx + 1].focus();
+        }
+      });
+      digitInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !e.target.value && idx > 0) {
+          pinDigits[idx - 1].focus();
+        }
+      });
+    });
+
+    // Language Toggle
+    function updateLanguage(lang) {
+      currentLang = lang;
+      if (lang === 'bn') {
+        langBnBtn.classList.replace('text-on-surface-variant', 'text-on-primary-container');
+        langBnBtn.classList.add('bg-primary-container');
+        langEnBtn.classList.replace('text-on-primary-container', 'text-on-surface-variant');
+        langEnBtn.classList.remove('bg-primary-container');
+
+        heroTitle.textContent = 'লগইন করুন';
+        heroSubtitle.textContent = 'আপনার মহল্লায় পুরাতন লোহা, কাগজ ও ইলেকট্রনিক্স কেনাবেচা করুন';
+        btnText.textContent = 'ওটিপি পাঠান • Send OTP';
+      } else {
+        langEnBtn.classList.replace('text-on-surface-variant', 'text-on-primary-container');
+        langEnBtn.classList.add('bg-primary-container');
+        langBnBtn.classList.replace('text-on-primary-container', 'text-on-surface-variant');
+        langBnBtn.classList.remove('bg-primary-container');
+
+        heroTitle.textContent = 'Welcome Back';
+        heroSubtitle.textContent = 'Login to trade scrap metals, paper & e-waste in your Dhaka ward';
+        btnText.textContent = 'Send OTP Code • ওটিপি পাঠান';
+      }
+      setRole(currentRole);
+    }
+
+    langEnBtn.addEventListener('click', () => updateLanguage('en'));
+    langBnBtn.addEventListener('click', () => updateLanguage('bn'));
+
+    // Simulated Send OTP interaction
+    sendOtpBtn.addEventListener('click', () => {
+      const val = phoneInput.value.trim();
+      if (val.length < 10) {
+        phoneInput.focus();
+        phoneInput.parentElement.classList.add('ring-1', 'ring-primary');
+        setTimeout(() => phoneInput.parentElement.classList.remove('ring-1', 'ring-primary'), 1200);
+        return;
+      }
+      sendOtpBtn.disabled = true;
+      const originalHtml = sendOtpBtn.innerHTML;
+      sendOtpBtn.innerHTML = `
+        <span class="w-5 h-5 rounded-full border-2 border-on-primary border-t-transparent animate-spin inline-block"></span>
+        <span>Sending 6-digit OTP...</span>
+      `;
+      setTimeout(() => {
+        sendOtpBtn.innerHTML = `
+          <span class="material-symbols-outlined text-[20px]">check_circle</span>
+          <span>OTP Sent to +880 ${val}</span>
+        `;
+        sendOtpBtn.classList.replace('bg-primary-container', 'bg-tertiary-container');
+      }, 1100);
+    });
+  })();
+</script></main>
+
+</body></html>

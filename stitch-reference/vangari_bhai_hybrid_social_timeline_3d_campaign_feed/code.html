@@ -1,0 +1,475 @@
+<!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#101413;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}@keyframes marquee{0%{transform:translateX(0%);}100%{transform:translateX(-50%);}}.animate-marquee{display:inline-flex;white-space:nowrap;animation:marquee 24s linear infinite;}.animate-marquee:hover{animation-play-state:paused;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-variant": "#323634", "on-secondary-container": "#00374d", "surface": "#101413", "on-primary-container": "#00422b", "on-background": "#e0e3e1", "surface-bright": "#363a39", "on-tertiary-fixed": "#002114", "inverse-surface": "#e0e3e1", "tertiary": "#45dfa4", "tertiary-fixed": "#68fcbf", "inverse-primary": "#006c49", "on-primary-fixed-variant": "#005236", "on-error": "#690005", "on-error-container": "#ffdad6", "on-primary": "#003824", "outline": "#86948a", "on-secondary": "#00354a", "surface-container-low": "#181c1b", "secondary-container": "#00a6e0", "surface-dim": "#101413", "on-tertiary-container": "#00422c", "outline-variant": "#3c4a42", "primary-fixed": "#6ffbbe", "surface-container": "#1c201f", "on-surface": "#e0e3e1", "surface-tint": "#4edea3", "secondary": "#7bd0ff", "on-surface-variant": "#bbcabf", "primary-fixed-dim": "#4edea3", "surface-container-lowest": "#0b0f0e", "on-tertiary": "#003825", "background": "#101413", "on-primary-fixed": "#002113", "surface-container-highest": "#323634", "on-secondary-fixed-variant": "#004c69", "on-tertiary-fixed-variant": "#005137", "inverse-on-surface": "#2d3130", "error": "#ffb4ab", "secondary-fixed": "#c4e7ff", "primary": "#4edea3", "secondary-fixed-dim": "#7bd0ff", "on-secondary-fixed": "#001e2c", "tertiary-fixed-dim": "#45dfa4", "error-container": "#93000a", "primary-container": "#10b981", "surface-container-high": "#272b2a", "tertiary-container": "#00b982" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "margin-desktop": "2rem", "margin-tablet": "1.5rem", "space-xl": "2rem", "gutter-desktop": "1.5rem", "space-sm": "0.5rem", "gutter": "1rem", "space-lg": "1.5rem", "space-md": "1rem", "margin": "1rem" }, fontFamily: { "data-mono-sm": ["JetBrains Mono"], "headline-xl-mobile": ["Plus Jakarta Sans"], "body-md": ["Inter"], "headline-xl": ["Plus Jakarta Sans"], "data-mono-lg": ["JetBrains Mono"], "body-sm": ["Inter"], "headline-lg": ["Plus Jakarta Sans"], "body-lg": ["Inter"], "headline-md": ["Plus Jakarta Sans"], "label-sm": ["Inter"], "label-md": ["Inter"], "headline-sm": ["Plus Jakarta Sans"], "data-mono-md": ["JetBrains Mono"], "headline-lg-mobile": ["Plus Jakarta Sans"] }, fontSize: { "data-mono-sm": ["11px", { lineHeight: "14px", fontWeight: "400" }], "headline-xl-mobile": ["28px", { lineHeight: "36px", fontWeight: "700" }], "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }], "headline-xl": ["36px", { lineHeight: "44px", fontWeight: "700" }], "data-mono-lg": ["18px", { lineHeight: "24px", fontWeight: "600" }], "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }], "headline-lg": ["28px", { lineHeight: "36px", fontWeight: "600" }], "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }], "headline-md": ["20px", { lineHeight: "28px", fontWeight: "600" }], "label-sm": ["11px", { lineHeight: "14px", fontWeight: "500" }], "label-md": ["12px", { lineHeight: "16px", fontWeight: "500" }], "headline-sm": ["16px", { lineHeight: "24px", fontWeight: "600" }], "data-mono-md": ["14px", { lineHeight: "18px", fontWeight: "500" }], "headline-lg-mobile": ["24px", { lineHeight: "32px", fontWeight: "600" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.35)] pt-safe"><div class="h-28 flex flex-col justify-between"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary shadow-[0_0_12px_-2px_rgba(16,185,129,0.3)]"><span class="material-symbols-outlined text-[20px]">recycling</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Vangari Bhai</span><span class="font-data-mono-sm text-data-mono-sm text-primary flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>Hyperlocal Scrap</span></div></div><div class="flex items-center gap-space-xs"><button aria-label="Language Toggle" class="h-7 px-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm flex items-center hover:text-on-surface transition-colors"><span class="text-primary font-semibold">EN</span><span class="mx-1 opacity-40">|</span><span class="">বাংলা</span></button><button class="h-7 px-2.5 rounded-full bg-secondary-container/15 text-secondary font-label-sm text-label-sm flex items-center gap-1 shadow-[0_0_12px_-2px_rgba(56,189,248,0.2)]"><span class="material-symbols-outlined text-[13px]">swap_horiz</span><span class="font-medium">Seller</span></button><button aria-label="Notifications" class="relative w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[18px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_#45dfa4]"></span></button><a class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-0.5 hover:opacity-90 transition-opacity" href="{{DATA:SCREEN:SCREEN_15}}" aria-label="User Account &amp; Login"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></a></div></div><div class="h-12 bg-surface-container-lowest/80 px-margin flex items-center gap-space-sm overflow-hidden"><div class="shrink-0 flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-data-mono-sm text-data-mono-sm font-semibold"><span class="material-symbols-outlined text-[12px]">insights</span><span class="">Dhaka Spot</span></div><div class="overflow-hidden w-full relative"><div class="animate-marquee font-data-mono-sm text-data-mono-sm text-on-surface-variant items-center gap-space-md"><span class="text-on-surface font-medium">Newspaper ৳30/kg</span><span class="text-outline">•</span><span class="text-on-surface font-medium">Iron ৳48/kg</span><span class="text-outline">•</span><span class="text-on-surface font-medium">Plastic PET ৳22/kg</span><span class="text-outline">•</span><span class="text-on-surface font-medium">Carton ৳18/kg</span><span class="text-outline">•</span><span class="text-on-surface font-medium">Battery ৳135/Ah</span><span class="text-outline">•</span><span class="text-on-surface font-medium">Copper ৳720/kg</span><span class="text-outline">•</span><span class="text-on-surface font-medium">Aluminium ৳165/kg</span><span class="text-outline">•</span><span class="text-on-surface font-medium">Newspaper ৳30/kg</span><span class="text-outline">•</span><span class="text-on-surface font-medium">Iron ৳48/kg</span><span class="text-outline">•</span><span class="text-on-surface font-medium">Plastic PET ৳22/kg</span><span class="text-outline">•</span><span class="text-on-surface font-medium">Carton ৳18/kg</span><span class="text-outline">•</span><span class="text-on-surface font-medium">Battery ৳135/Ah</span></div></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-28 pb-28 bg-surface px-margin"><div class="flex flex-col w-full pb-10">
+<!-- TOP PINNED 3D COMMUNITY CAMPAIGN HERO BANNER -->
+<section class="relative w-full rounded-2xl overflow-hidden mb-space-lg shadow-xl bg-surface-container-low group">
+<!-- STITCH_THREEJS_START:ANIMATION_23 class="w-full h-44 rounded-2xl overflow-hidden relative block" -->
+<div class="w-full h-44 rounded-2xl overflow-hidden relative block" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_23" style="width:100%;height:100%"><canvas style="display: block; width: 350px; height: 220px;" width="350" height="220"></canvas></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_23');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  // Three.js floating translucent recyclable artifacts over glowing emerald-cyan shader mesh
+const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || 240;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+camera.position.set(0, 0, 7.5);
+
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+renderer.setSize(width, height);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+container.appendChild(renderer.domElement);
+
+// Ambient & dynamic point lights with theme colors
+const ambientLight = new THREE.AmbientLight(0x090d0c, 1.2);
+scene.add(ambientLight);
+
+const emeraldLight = new THREE.PointLight(0x10b981, 4.0, 40);
+emeraldLight.position.set(-4, 3, 3);
+scene.add(emeraldLight);
+
+const cyanLight = new THREE.PointLight(0x38bdf8, 3.5, 40);
+cyanLight.position.set(4, -2.5, 3.5);
+scene.add(cyanLight);
+
+const mintLight = new THREE.PointLight(0x34d399, 2.0, 30);
+mintLight.position.set(0, 2, -2);
+scene.add(mintLight);
+
+const group = new THREE.Group();
+scene.add(group);
+
+// 1. Translucent Emerald Glass Bottle / Cylinder Artifact
+const glassGeo = new THREE.CylinderGeometry(0.5, 0.65, 1.6, 16);
+const glassMat = new THREE.MeshPhongMaterial({
+  color: 0x34d399,
+  shininess: 95,
+  transparent: true,
+  opacity: 0.82,
+  wireframe: false
+});
+const glassMesh = new THREE.Mesh(glassGeo, glassMat);
+glassMesh.position.set(-2.4, 0.2, 0.2);
+group.add(glassMesh);
+
+// 2. Cyan Metallic Gear / Torus Node (Recycled Metal / Machinery)
+const metalGeo = new THREE.TorusGeometry(0.75, 0.22, 12, 24);
+const metalMat = new THREE.MeshPhongMaterial({
+  color: 0x38bdf8,
+  shininess: 100,
+  specular: 0xffffff,
+  wireframe: true
+});
+const metalMesh = new THREE.Mesh(metalGeo, metalMat);
+metalMesh.position.set(0.0, -0.1, 0.4);
+group.add(metalMesh);
+
+// 3. E-Waste Microchip / Folded Paper Stack (Box / Octahedron combo)
+const chipGeo = new THREE.BoxGeometry(1.1, 1.1, 0.25);
+const chipMat = new THREE.MeshStandardMaterial({
+  color: 0x10b981,
+  roughness: 0.25,
+  metalness: 0.65
+});
+const chipMesh = new THREE.Mesh(chipGeo, chipMat);
+chipMesh.position.set(2.4, 0.3, -0.2);
+group.add(chipMesh);
+
+// Sparkle / Data particle cloud representing recyclable diversion metrics
+const particleCount = 36;
+const pGeo = new THREE.BufferGeometry();
+const pPos = new Float32Array(particleCount * 3);
+for (let i = 0; i < particleCount * 3; i += 3) {
+  pPos[i] = (Math.random() - 0.5) * 11;
+  pPos[i + 1] = (Math.random() - 0.5) * 5.5;
+  pPos[i + 2] = (Math.random() - 0.5) * 4;
+}
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+const pMat = new THREE.PointsMaterial({
+  color: 0x38bdf8,
+  size: 0.085,
+  transparent: true,
+  opacity: 0.8
+});
+const particles = new THREE.Points(pGeo, pMat);
+scene.add(particles);
+
+// Interactive mouse sway
+let mouseX = 0;
+let mouseY = 0;
+window.addEventListener('mousemove', (e) => {
+  mouseX = (e.clientX / window.innerWidth - 0.5) * 0.9;
+  mouseY = (e.clientY / window.innerHeight - 0.5) * 0.9;
+});
+
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+  const elapsedTime = clock.getElapsedTime();
+
+  // Floating & rotation dynamics
+  glassMesh.rotation.x = elapsedTime * 0.55;
+  glassMesh.rotation.y = elapsedTime * 0.65;
+  glassMesh.position.y = 0.2 + Math.sin(elapsedTime * 1.6) * 0.22;
+
+  metalMesh.rotation.y = -elapsedTime * 0.75;
+  metalMesh.rotation.z = elapsedTime * 0.45;
+  metalMesh.position.y = -0.1 + Math.cos(elapsedTime * 1.8) * 0.2;
+
+  chipMesh.rotation.x = elapsedTime * 0.4;
+  chipMesh.rotation.y = elapsedTime * 0.5;
+  chipMesh.position.y = 0.3 + Math.sin(elapsedTime * 1.3 + 1.2) * 0.25;
+
+  group.rotation.y += (mouseX - group.rotation.y) * 0.05;
+  group.rotation.x += (-mouseY - group.rotation.x) * 0.05;
+
+  renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener('resize', () => {
+  const newW = container.clientWidth || window.innerWidth;
+  const newH = container.clientHeight || 240;
+  camera.aspect = newW / newH;
+  camera.updateProjectionMatrix();
+  renderer.setSize(newW, newH);
+});
+
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_23 -->
+<!-- Glass scrim overlay with ambient glow -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/95 via-surface-container-lowest/60 to-transparent p-space-md flex flex-col justify-between pointer-events-none">
+<!-- Top Badges Row -->
+<div class="flex items-center justify-between w-full pointer-events-auto">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-highest/80 backdrop-blur-md shadow-sm">
+<span class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_#4edea3] animate-pulse"></span>
+<span class="font-data-mono-sm text-data-mono-sm text-primary font-medium tracking-tight">#Dhaka_EWaste_Week</span>
+</div>
+<div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high/90 backdrop-blur-md">
+<span class="material-symbols-outlined text-secondary text-[14px]">timer</span>
+<span class="font-data-mono-sm text-data-mono-sm text-secondary font-semibold">2d 18h left</span>
+</div>
+</div>
+<!-- Banner Bottom Content & Action -->
+<div class="flex flex-col gap-space-xs pointer-events-auto">
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold leading-tight drop-shadow-sm">
+          Dhanmondi &amp; Badda Circular Drive
+        </h2>
+<div class="flex items-center justify-between gap-space-sm pt-1">
+<!-- Participant avatars & counter -->
+<div class="flex items-center gap-2">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-surface-variant flex items-center justify-center text-on-surface text-[10px] font-bold shadow-sm ring-1 ring-surface-container-lowest">
+<span class="">SJ</span>
+</div>
+<div class="w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container text-[10px] font-bold shadow-sm ring-1 ring-surface-container-lowest">
+<span class="">AK</span>
+</div>
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center text-on-primary text-[10px] font-bold shadow-sm ring-1 ring-surface-container-lowest">
+<span class="">RH</span>
+</div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium tracking-tight">
+              +185 Households Joined
+            </span>
+</div>
+<!-- Join Action Button -->
+<a class="h-8 px-3.5 rounded-full bg-primary text-on-primary font-headline-sm text-label-sm font-semibold flex items-center gap-1 shadow-[0_0_16px_rgba(78,222,163,0.35)] active:scale-95 transition-transform" href="{{DATA:SCREEN:SCREEN_2}}"><span class="">Join &amp; Post</span><span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
+</div>
+</div>
+</div>
+</section>
+<!-- HORIZONTAL FILTER BAR & TOGGLE -->
+<section class="flex items-center justify-between gap-space-sm mb-space-lg overflow-x-auto no-scrollbar py-0.5">
+<div class="flex items-center gap-space-xs shrink-0">
+<button class="h-8 px-3 rounded-full bg-primary text-on-primary font-label-md text-label-md font-semibold flex items-center gap-1 shadow-[0_0_12px_rgba(78,222,163,0.3)]">
+<span class="">All Scrap</span>
+<span class="font-data-mono-sm text-data-mono-sm opacity-90">(24)</span>
+</button>
+<button class="h-8 px-3 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-label-md flex items-center gap-1 transition-colors">
+<span class="">Paper</span>
+<span class="font-data-mono-sm text-data-mono-sm opacity-70">(8)</span>
+</button>
+<button class="h-8 px-3 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-label-md flex items-center gap-1 transition-colors">
+<span class="">Metal</span>
+<span class="font-data-mono-sm text-data-mono-sm opacity-70">(6)</span>
+</button>
+<button class="h-8 px-3 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-label-md flex items-center gap-1 transition-colors">
+<span class="">E-Waste</span>
+<span class="font-data-mono-sm text-data-mono-sm opacity-70">(5)</span>
+</button>
+<button class="h-8 px-3 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-label-md flex items-center gap-1 transition-colors">
+<span class="">Plastic</span>
+<span class="font-data-mono-sm text-data-mono-sm opacity-70">(5)</span>
+</button>
+</div>
+<!-- Available Toggle Pill -->
+<button class="h-8 pl-2.5 pr-3 rounded-full bg-surface-container-highest text-on-surface font-label-sm text-label-sm flex items-center gap-1.5 shrink-0 ml-auto shadow-sm">
+<span class="w-2 h-2 rounded-full bg-primary shadow-[0_0_6px_#4edea3]"></span>
+<span class="font-medium whitespace-nowrap">Available Only</span>
+</button>
+</section>
+<!-- TIMELINE POST FEED -->
+<div class="flex flex-col gap-space-lg w-full">
+<!-- CARD 1: NUSRAT JAHAN (Available, Rich Photo Grid) -->
+<article class="w-full rounded-2xl bg-surface-container/75 backdrop-blur-xl p-space-md flex flex-col gap-space-md shadow-lg transition-all hover:shadow-[0_0_24px_rgba(78,222,163,0.12)]">
+<!-- Card Header -->
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap- space-sm">
+<div class="relative w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-on-surface font-bold text-headline-sm overflow-hidden mr-2">
+<span class="">NJ</span>
+<span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-primary"></span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold truncate">Nusrat Jahan</span>
+<span class="material-symbols-outlined text-[15px] text-secondary" title="Verified Household">verified</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">18m ago</span>
+<span class="inline-flex items-center gap-0.5 px-2 py-0.2 rounded-full bg-surface-container-high font-data-mono-sm text-data-mono-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[12px] text-outline">location_on</span>
+<span class="">Badda • ~800m</span>
+</span>
+</div>
+</div>
+</div>
+<!-- Deal Status Pill -->
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm font-semibold shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="">Available</span>
+</span>
+</div>
+<!-- Description & Campaign Tag -->
+<div class="flex flex-col gap-2">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+          Sorted old engineering lecture binders, Daraz corrugated cartons &amp; broken aluminium window channels from home repainting. Neatly bundled.
+        </p>
+<div class="flex items-center gap-1.5">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-surface-container-high font-label-sm text-label-sm text-tertiary">
+<span class="material-symbols-outlined text-[13px]">eco</span>
+<span class="">#MonsoonCleanUp</span>
+</span>
+</div>
+</div>
+<!-- JetBrains Mono Metadata Badges -->
+<div class="grid grid-cols-3 gap-space-xs py-1">
+<div class="flex flex-col p-2 rounded-xl bg-surface-container-lowest/70 backdrop-blur-sm">
+<span class="font-body-sm text-[10px] text-on-surface-variant font-medium">WEIGHT</span>
+<span class="font-data-mono-md text-data-mono-md text-primary font-semibold truncate">14.0 kg</span>
+</div>
+<div class="flex flex-col p-2 rounded-xl bg-surface-container-lowest/70 backdrop-blur-sm">
+<span class="font-body-sm text-[10px] text-on-surface-variant font-medium">CATEGORY</span>
+<span class="font-data-mono-md text-data-mono-md text-on-surface font-medium truncate">Iron &amp; Paper</span>
+</div>
+<div class="flex flex-col p-2 rounded-xl bg-surface-container-lowest/70 backdrop-blur-sm">
+<span class="font-body-sm text-[10px] text-on-surface-variant font-medium">FAIR ASK</span>
+<span class="font-data-mono-md text-data-mono-md text-secondary font-semibold truncate">৳580</span>
+</div>
+</div>
+<!-- 2x2 Rounded Photo Grid -->
+<div class="grid grid-cols-2 gap-space-xs rounded-xl overflow-hidden">
+<div class="h-28 overflow-hidden rounded-lg bg-surface-container-high relative">
+<img class="w-full h-full object-cover" data-alt="Stacked university engineering lecture notebooks, spiral bound documents, and tied newspaper stacks ready for recycling on a clean concrete floor in soft diffused indoor lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARVgPlCKP4DXnpJxxJrr059Aedfz2XA8iZ85qBPXCD5KKMGhja86mAL3z_0myd_-UMHzjeqf7fnwD82eMyx6rdvxynVWTV0d-OrL-JQH-4-C6T4c-7XJpykI-AuZqxN5cSpH6nYNS4x5xBfnG6CIHp4uc1ACcX4-mVKid9m4DpFW0OFk0lTfxlGP32Uar9rFpXCd60mlC0NLQc0SlJ3gLiP11K6cFBfRD7kzHGNqPCy6RZ6ATgOyvVug">
+</div>
+<div class="h-28 overflow-hidden rounded-lg bg-surface-container-high relative">
+<img class="w-full h-full object-cover" data-alt="Clean flattened corrugated cardboard boxes tied neatly with jute string in an urban Dhaka apartment corridor." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2eAVZTUTOaE8xZ_aSS9MgGeau_kXY7Nd5iHo41OgQA6hQmEBjckwRG6V3IdFeurVByBXYVI-9kq6l1htkyPv-TDO6Ya18NiEd8yBq1BDSRrzFjYZbeCHvxQKLshcWrqT1j_DCciv_z99Fyk7EocJjDruSz8W2jMfp1q696S3XsZ0bsQpZGCQCpx2MA7j0SP6D-TPbwAVUVey4v7kZI3XvhvbVtHks1Dsq3VvP5zzm8W3yP18j1mjUGg">
+</div>
+<div class="h-28 overflow-hidden rounded-lg bg-surface-container-high relative">
+<img class="w-full h-full object-cover" data-alt="Dismantled broken aluminum window channels and light extruded metallic profiles stacked carefully for scrap collection." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTWiMfQXqTA9IbkjZ1IioDuOg4vMu5VQH7cM7r5Ts4r1YWb2GVcxAbA9acUC6upsoqGNn8y_DhB07bK_OiInntIjxluGnk82PetfUEP_Q2oJEFdF1TOg9MLdPApy9wxJRE-AqW_y5kWGahNusuFW6RSviBfDQE0vVoPQdRGTIieLx5ec14Cpvr3VtuD8Uza0La_zlbrRbQMQudhegKHhc4pK-xPHR5C2jcdXbMP9b0tFtEu_0yYZtggg">
+</div>
+<div class="h-28 overflow-hidden rounded-lg bg-surface-container-high relative">
+<img class="w-full h-full object-cover" data-alt="Neat collection bundle showing sorted residential metal fixtures and recyclables, high contrast dark studio-like natural ambient light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfYYGPMiK5kS3-eat7ftrt-UNG71zYnJZPBlDpW0jK3i5agN0IoUlKHsgD6j97Kl1VyhBz_m-zIxA_ABU_ugj-Kxmxn7w8mpX619wztt3bdvnVTIWsIdB_pIw18d2VlcqY28q8WJsFH6WQRstyezEUVzWqIuRSEAe28is7h24rhQ758EHAif0T1mSNWqmjaSGn8r7jbylBp1qVs3BFvzsM9YFz04N6Vf8KvTz9pXBDzM8ytVjlJhDMrg">
+<div class="absolute inset-0 bg-surface-container-lowest/50 flex items-center justify-center backdrop-blur-[2px]">
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface font-semibold">+2 more</span>
+</div>
+</div>
+</div>
+<!-- Footer Action Bar -->
+<div class="flex items-center justify-between gap-space-xs pt-1">
+<div class="flex items-center gap-space-xs">
+<button class="h-9 px-2.5 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center gap-1 font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[17px]">chat_bubble_outline</span>
+<span class="">4</span>
+</button>
+<button aria-label="Send Voice Message" class="w-9 h-9 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[18px]">mic</span>
+</button>
+</div>
+<a class="h-10 px-4 rounded-full bg-gradient-to-r from-primary to-tertiary text-on-primary font-headline-sm text-label-md font-bold flex items-center gap-1.5 shadow-[0_0_18px_rgba(78,222,163,0.3)] active:scale-95 transition-all" href="{{DATA:SCREEN:SCREEN_4}}"><span class="material-symbols-outlined text-[17px] font-bold">bolt</span><span class="">Send Pickup Offer</span></a>
+</div>
+</article>
+<!-- CARD 2: TANVIR CHOWDHURY (Reserved / Locked State) -->
+<article class="w-full rounded-2xl bg-surface-container/75 backdrop-blur-xl p-space-md flex flex-col gap-space-md shadow-lg">
+<!-- Card Header -->
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="relative w-10 h-10 rounded-full bg-secondary-container/30 flex items-center justify-center text-secondary font-bold text-headline-sm overflow-hidden mr-2">
+<span class="">TC</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold truncate">Tanvir Chowdhury</span>
+<span class="material-symbols-outlined text-[15px] text-tertiary">check_circle</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">45m ago</span>
+<span class="inline-flex items-center gap-0.5 px-2 py-0.2 rounded-full bg-surface-container-high font-data-mono-sm text-data-mono-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[12px] text-outline">location_on</span>
+<span class="">Dhanmondi • ~1.1 km</span>
+</span>
+</div>
+</div>
+</div>
+<!-- Deal Status: Reserved -->
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-highest text-secondary font-label-sm text-label-sm font-semibold shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+<span class="">Reserved</span>
+</span>
+</div>
+<!-- Description & Hashtag -->
+<div class="flex flex-col gap-2">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+          Defunct 120Ah IPS inverter battery, pure copper winding cables &amp; UPS board. Requires 2-person lift or rickshaw van.
+        </p>
+<div class="flex items-center gap-1.5">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-surface-container-high font-label-sm text-label-sm text-primary">
+<span class="material-symbols-outlined text-[13px]">electric_meter</span>
+<span class="">#Dhaka_EWaste_Week</span>
+</span>
+</div>
+</div>
+<!-- Metadata Badges -->
+<div class="grid grid-cols-3 gap-space-xs py-1">
+<div class="flex flex-col p-2 rounded-xl bg-surface-container-lowest/70 backdrop-blur-sm">
+<span class="font-body-sm text-[10px] text-on-surface-variant font-medium">WEIGHT</span>
+<span class="font-data-mono-md text-data-mono-md text-primary font-semibold truncate">26.0 kg</span>
+</div>
+<div class="flex flex-col p-2 rounded-xl bg-surface-container-lowest/70 backdrop-blur-sm">
+<span class="font-body-sm text-[10px] text-on-surface-variant font-medium">TYPE</span>
+<span class="font-data-mono-md text-data-mono-md text-on-surface font-medium truncate">E-Waste &amp; Pb</span>
+</div>
+<div class="flex flex-col p-2 rounded-xl bg-surface-container-lowest/70 backdrop-blur-sm">
+<span class="font-body-sm text-[10px] text-on-surface-variant font-medium">LOCKED DEAL</span>
+<span class="font-data-mono-md text-data-mono-md text-tertiary font-semibold truncate">৳2,850</span>
+</div>
+</div>
+<!-- 2-photo preview grid -->
+<div class="grid grid-cols-2 gap-space-xs rounded-xl overflow-hidden">
+<div class="h-32 overflow-hidden rounded-lg bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Heavy black lead-acid tubular inverter battery sitting on rubber mat, showing terminals and capacity rating labels clearly, authentic urban salvage." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDE_PDL5hPnNX1CVXNzI0a3rlvFMAXenBbQanHxW0MJHswPsOAjTb3AJO11dBzPGVJDSIMw5Uv6_K__bRl3xX6wN03AQjYqm4Rk-RT9CkXsX05BGAzKULOyKRbnWmfaYytooEndhYuhoMsfcaEJ3z94nSSeXSfIsksqy-alnPTdROYPLRUp84HHh-AslMs3bwefTaoHsIx5HO_AG75_GAGe37_FBZcpnJ5ljTTIKehwkc4j7zoFLtbQCg">
+</div>
+<div class="h-32 overflow-hidden rounded-lg bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Coils of stripped thick copper wiring and printed circuit boards salvaged from power supplies arranged neatly on industrial matting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0dGa3OdZAnV1z5Y4SzrmU4uNUXcvcutMMZLcM4q_CFSKhnC5I9RS0DhsMwrbNz4Fjg3UvnTN6y7GZ9E8A6f7XvHViiUlsJ3hWe0Qw_y2jFWEZ12d_dAxjUJCnhd0stoK0maRK5k8w4NG4dxmxU54ok6owy-CjtD-47HCtG90a0jEeCw4QghatAUyYaG6KGKh1Y3GR5oyaBwz37-AlkWDOq1jERolzD9zD_NdMGSEdR1PRg7tOmf-ujw">
+</div>
+</div>
+<!-- Locked Banner & Progress Action -->
+<div class="flex flex-col gap-space-xs pt-1">
+<div class="flex items-center justify-between p-2.5 rounded-xl bg-surface-container-highest">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">lock_clock</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Collector En Route</span>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-secondary font-semibold">Pickup in ~35m</span>
+</div>
+<div class="flex items-center justify-between gap-space-xs mt-1">
+<button class="h-9 px-3 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center gap-1 font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[17px]">chat_bubble_outline</span>
+<span class="">9 Comments</span>
+</button>
+<a class="h-9 px-4 rounded-full bg-surface-container-high text-secondary hover:bg-surface-variant font-label-md text-label-md font-semibold flex items-center gap-1 transition-colors" href="{{DATA:SCREEN:SCREEN_6}}"><span class="">View Progress</span><span class="material-symbols-outlined text-[16px]">chevron_right</span></a>
+</div>
+</div>
+</article>
+<!-- CARD 3: CAFE GREEN LEAF (Commercial Seller / Fast Turnaround) -->
+<article class="w-full rounded-2xl bg-surface-container/75 backdrop-blur-xl p-space-md flex flex-col gap-space-md shadow-lg transition-all hover:shadow-[0_0_24px_rgba(78,222,163,0.12)]">
+<!-- Card Header -->
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="relative w-10 h-10 rounded-full bg-tertiary-container/30 flex items-center justify-center text-tertiary font-bold text-headline-sm overflow-hidden mr-2">
+<span class="material-symbols-outlined text-[20px]">local_cafe</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold truncate">Cafe Green Leaf</span>
+<span class="font-label-sm text-[10px] px-1.5 py-0.2 rounded bg-surface-container-highest text-on-surface-variant uppercase tracking-wider">Biz</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">2h ago</span>
+<span class="inline-flex items-center gap-0.5 px-2 py-0.2 rounded-full bg-surface-container-high font-data-mono-sm text-data-mono-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[12px] text-outline">location_on</span>
+<span class="">Kalabagan • ~1.4 km</span>
+</span>
+</div>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm font-semibold shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="">Available</span>
+</span>
+</div>
+<!-- Description -->
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+        Weekly clean beverage aluminum cans (crushed) &amp; food-grade PET bottles, sorted in heavy synthetic sacks. Ready for van pickup from alleyway entrance.
+      </p>
+<!-- Metadata Badges -->
+<div class="grid grid-cols-3 gap-space-xs py-1">
+<div class="flex flex-col p-2 rounded-xl bg-surface-container-lowest/70 backdrop-blur-sm">
+<span class="font-body-sm text-[10px] text-on-surface-variant font-medium">WEIGHT</span>
+<span class="font-data-mono-md text-data-mono-md text-primary font-semibold truncate">18.0 kg</span>
+</div>
+<div class="flex flex-col p-2 rounded-xl bg-surface-container-lowest/70 backdrop-blur-sm">
+<span class="font-body-sm text-[10px] text-on-surface-variant font-medium">CATEGORY</span>
+<span class="font-data-mono-md text-data-mono-md text-on-surface font-medium truncate">Alum &amp; PET</span>
+</div>
+<div class="flex flex-col p-2 rounded-xl bg-surface-container-lowest/70 backdrop-blur-sm">
+<span class="font-body-sm text-[10px] text-on-surface-variant font-medium">GUIDE ASK</span>
+<span class="font-data-mono-md text-data-mono-md text-secondary font-semibold truncate">৳420</span>
+</div>
+</div>
+<!-- Footer Action Bar -->
+<div class="flex items-center justify-between gap-space-xs pt-1">
+<div class="flex items-center gap-space-xs">
+<button class="h-9 px-2.5 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center gap-1 font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[17px]">chat_bubble_outline</span>
+<span class="">2</span>
+</button>
+<button aria-label="Listen to seller voice note" class="h-9 px-2.5 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center gap-1 font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[17px] text-primary">mic</span>
+<span class="font-data-mono-sm text-data-mono-sm">0:14</span>
+</button>
+</div>
+<button class="h-10 px-4 rounded-full bg-gradient-to-r from-primary to-tertiary text-on-primary font-headline-sm text-label-md font-bold flex items-center gap-1.5 shadow-[0_0_18px_rgba(78,222,163,0.3)] active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[17px] font-bold">bolt</span>
+<span class="">Send Pickup Offer</span>
+</button>
+</div>
+</article>
+</div>
+</div>
+<script>
+  // Micro-interactions for interactive feedback
+  document.addEventListener('DOMContentLoaded', () => {
+    const filterButtons = document.querySelectorAll('section button');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Simple subtle click ripple or active toggle simulation
+        btn.classList.add('scale-95');
+        setTimeout(() => btn.classList.remove('scale-95'), 120);
+      });
+    });
+  });
+</script></main><div class="fixed bottom-14 inset-x-0 z-50 flex justify-center pointer-events-none pb-safe"><a class="pointer-events-auto h-12 px-space-lg rounded-full bg-primary-container hover:bg-tertiary-container text-on-primary font-headline-sm text-headline-sm flex items-center gap-2 shadow-[0_0_24px_rgba(16,185,129,0.45)] transition-all active:scale-95" data-path="create-scrap-lot" href="{{DATA:SCREEN:SCREEN_2}}"><span class="material-symbols-outlined text-[20px] font-bold">add_circle</span><span class="">Post Scrap</span></a></div><nav class="fixed bottom-0 inset-x-0 z-40 pb-safe bg-surface-container-lowest/85 backdrop-blur-2xl shadow-[0_-2px_16px_rgba(0,0,0,0.5)]" data-active-classes="text-primary"><div class="flex justify-around items-center h-16 px-space-xs"><a aria-current="page" class="flex flex-col items-center justify-center gap-0.5 min-w-[64px] h-12 transition-colors text-primary" data-path="timeline" href="{{DATA:SCREEN:SCREEN_8}}"><span class="material-symbols-outlined text-[22px]">dashboard</span><span class="font-label-sm text-label-sm">Timeline</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[64px] h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="campaigns" href="#"><span class="material-symbols-outlined text-[22px]">eco</span><span class="font-label-sm text-label-sm">Campaigns</span></a><div class="w-12"></div><a class="relative flex flex-col items-center justify-center gap-0.5 min-w-[64px] h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="deals-and-chat" href="{{DATA:SCREEN:SCREEN_6}}"><span class="material-symbols-outlined text-[22px]">chat_bubble</span><span class="font-label-sm text-label-sm">Deals</span><span class="absolute top-1.5 right-3 px-1.5 py-0.2 rounded-full bg-primary text-on-primary font-data-mono-sm text-[9px] leading-tight font-bold shadow-[0_0_8px_rgba(78,222,163,0.4)]">3</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[64px] h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="profile-kyc" href="{{DATA:SCREEN:SCREEN_2}}"><span class="material-symbols-outlined text-[22px]">verified_user</span><span class="font-label-sm text-label-sm">Profile</span></a></div></nav>
+
+</body></html>
