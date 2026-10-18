@@ -29,6 +29,7 @@ data class PickupOffer(
     val collectorId: String,
     val offeredAmount: Int,
     val note: String,
+    val pickupWindow: String,
     val isAccepted: Boolean = false,
 )
 
@@ -53,6 +54,7 @@ data class CommunityCampaign(
 
 data class ScrapPost(
     val id: String,
+    val sellerName: String,
     val title: String,
     val material: String,
     val estimatedWeightKg: Double,
@@ -88,6 +90,7 @@ data class MainUiState(
 interface ScrapRepository {
     val data: StateFlow<MockAppData>
     fun markCollected(postId: String)
+    fun acceptOffer(postId: String, offerId: String)
 }
 
 /** Local source for the first app slice; network and Room sources can implement [ScrapRepository]. */
@@ -95,7 +98,7 @@ class LocalMockScrapRepository : ScrapRepository {
     override val data = MutableStateFlow(
         MockAppData(
             collectors = listOf(
-                CollectorProfile("kamal", "Kamal Hossain", KycStatus.VERIFIED, 4.9, 284, "Dhaka North • Badda and Mirpur", "4827"),
+                CollectorProfile("kamal", "Kamal Hossain", KycStatus.VERIFIED, 4.9, 112, "Dhaka North • Badda and Mirpur", "4827"),
                 CollectorProfile("sadia", "Sadia Recycling Co.", KycStatus.VERIFIED, 4.8, 167, "Dhaka North • Uttara corridor", "7361"),
             ),
             campaigns = listOf(
@@ -126,6 +129,7 @@ class LocalMockScrapRepository : ScrapRepository {
             posts = listOf(
                 ScrapPost(
                     id = "dhanmondi-paper",
+                    sellerName = "Nusrat Jahan",
                     title = "Newspapers and old books",
                     material = "Paper & Carton",
                     estimatedWeightKg = 28.5,
@@ -135,10 +139,14 @@ class LocalMockScrapRepository : ScrapRepository {
                     campaignHashtags = listOf("#Monsoon_CleanUp", "#PaperToPurpose"),
                     postedAgo = "18 min ago",
                     comments = listOf(Comment("Nusrat", "Paper and carton are bundled separately.")),
-                    pickupOffers = listOf(PickupOffer("offer-1", "kamal", 720, "Can collect today after 5 PM with a digital scale.")),
+                    pickupOffers = listOf(
+                        PickupOffer("offer-1", "kamal", 720, "Can collect today after 5 PM with a digital scale.", "Today, 5:00–6:00 PM"),
+                        PickupOffer("offer-1b", "sadia", 695, "I can bring reusable sacks for the carton.", "Tomorrow, 9:00–11:00 AM"),
+                    ),
                 ),
                 ScrapPost(
                     id = "badda-plastic",
+                    sellerName = "Rafi Ahmed",
                     title = "Sorted PET bottles and cans",
                     material = "Plastics",
                     estimatedWeightKg = 14.2,
@@ -148,10 +156,11 @@ class LocalMockScrapRepository : ScrapRepository {
                     campaignHashtags = listOf("#Monsoon_CleanUp", "#PlasticFreeBadda"),
                     postedAgo = "42 min ago",
                     comments = listOf(Comment("Rafi", "The bottles are rinsed and bagged."), Comment("Sadia Recycling Co.", "I can take the bottles tomorrow morning.", true)),
-                    pickupOffers = listOf(PickupOffer("offer-2", "sadia", 312, "Morning pickup with bKash settlement.")),
+                    pickupOffers = listOf(PickupOffer("offer-2", "sadia", 312, "Morning pickup with bKash settlement.", "Tomorrow, 8:30–10:00 AM")),
                 ),
                 ScrapPost(
                     id = "mirpur-iron",
+                    sellerName = "Shafiq Rahman",
                     title = "Iron grill cut-offs and metal frames",
                     material = "Metals",
                     estimatedWeightKg = 46.0,
@@ -161,10 +170,11 @@ class LocalMockScrapRepository : ScrapRepository {
                     campaignHashtags = listOf("#Monsoon_CleanUp", "#ReuseMetal"),
                     postedAgo = "1 hr ago",
                     comments = listOf(Comment("Kamal Hossain", "I am on the way with a calibrated digital scale.", true)),
-                    pickupOffers = listOf(PickupOffer("offer-3", "kamal", 2_208, "Pickup reserved for today at 5 PM.", isAccepted = true)),
+                    pickupOffers = listOf(PickupOffer("offer-3", "kamal", 2_208, "Pickup reserved for today at 5 PM.", "Today, 5:00–6:00 PM", isAccepted = true)),
                 ),
                 ScrapPost(
                     id = "uttara-ewaste",
+                    sellerName = "Tania Sultana",
                     title = "Old router, keyboard, and charging cables",
                     material = "E-Waste",
                     estimatedWeightKg = 7.4,
@@ -174,7 +184,7 @@ class LocalMockScrapRepository : ScrapRepository {
                     campaignHashtags = listOf("#Dhaka_EWaste_Drive", "#RepairOrRecycle"),
                     postedAgo = "Yesterday",
                     comments = listOf(Comment("Sadia Recycling Co.", "Collected and weighed at the gate.")),
-                    pickupOffers = listOf(PickupOffer("offer-4", "sadia", 0, "Collected after device sorting.", isAccepted = true)),
+                    pickupOffers = listOf(PickupOffer("offer-4", "sadia", 0, "Collected after device sorting.", "Completed", isAccepted = true)),
                 ),
             ),
         ),
@@ -184,6 +194,19 @@ class LocalMockScrapRepository : ScrapRepository {
         data.value = data.value.copy(
             posts = data.value.posts.map { post ->
                 if (post.id == postId && post.state == PostState.RESERVED) post.copy(state = PostState.COLLECTED) else post
+            },
+        )
+    }
+
+    override fun acceptOffer(postId: String, offerId: String) {
+        data.value = data.value.copy(
+            posts = data.value.posts.map { post ->
+                if (post.id == postId && post.state == PostState.AVAILABLE) {
+                    post.copy(
+                        state = PostState.RESERVED,
+                        pickupOffers = post.pickupOffers.map { offer -> offer.copy(isAccepted = offer.id == offerId) },
+                    )
+                } else post
             },
         )
     }
@@ -218,6 +241,10 @@ class MainViewModel(
         val acceptedOffer = post.pickupOffers.firstOrNull { it.isAccepted } ?: return false
         val collector = repository.data.value.collectors.firstOrNull { it.id == acceptedOffer.collectorId } ?: return false
         return (pin == collector.securityPin).also { isVerified -> if (isVerified) repository.markCollected(postId) }
+    }
+
+    fun acceptCollectorOffer(postId: String, offerId: String) {
+        repository.acceptOffer(postId, offerId)
     }
 
     companion object {
