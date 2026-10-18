@@ -38,6 +38,7 @@ data class MainUiState(
 interface ScrapRepository {
     val posts: StateFlow<List<ScrapPost>>
     val marketRates: StateFlow<List<MarketRate>>
+    fun markCollected(postId: String)
 }
 
 /** Temporary local source; replace with a network and Room-backed implementation later. */
@@ -109,6 +110,12 @@ class LocalMockScrapRepository : ScrapRepository {
             MarketRate("Plastic", 22),
         ),
     )
+
+    override fun markCollected(postId: String) {
+        posts.value = posts.value.map { post ->
+            if (post.id == postId && post.state == PostState.RESERVED) post.copy(state = PostState.COLLECTED) else post
+        }
+    }
 }
 
 class MainViewModel(
@@ -136,6 +143,12 @@ class MainViewModel(
 
     fun toggleLanguage() {
         usesBangla.value = !usesBangla.value
+    }
+
+    fun verifyHandoverPin(postId: String, pin: String): Boolean {
+        if (pin != "4827") return false
+        repository.markCollected(postId)
+        return true
     }
 
     companion object {

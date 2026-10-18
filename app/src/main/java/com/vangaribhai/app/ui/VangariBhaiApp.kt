@@ -134,10 +134,15 @@ fun VangariBhaiApp(viewModel: MainViewModel) {
                     PlaceholderScreen("Community Campaigns", "Join neighbourhood drives and link your scrap to a local impact goal.")
                 }
                 composable(Destination.Deals.route) {
-                    PlaceholderScreen("Pickup Deals", "Reserved listings and secure handover chats will appear here.")
+                    DealChatScreen(
+                        post = uiState.posts.firstOrNull { it.state == PostState.RESERVED }
+                            ?: uiState.posts.firstOrNull { it.id == "mirpur-iron" },
+                        role = uiState.role,
+                        onVerifyPin = viewModel::verifyHandoverPin,
+                    )
                 }
                 composable(Destination.Profile.route) {
-                    PlaceholderScreen("Your Profile", "Manage your neighbourhood, trust status, and recycling impact.")
+                    ProfileKYCView()
                 }
             }
         }
