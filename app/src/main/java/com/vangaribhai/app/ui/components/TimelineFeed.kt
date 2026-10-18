@@ -5,6 +5,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -43,6 +44,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.vangaribhai.app.ui.theme.Amber
+import com.vangaribhai.app.ui.localized
+import com.vangaribhai.app.ui.localizedFuzzyLocation
+import com.vangaribhai.app.ui.localizedMaterial
+import com.vangaribhai.app.ui.localizedPostedAgo
+import com.vangaribhai.app.ui.localizedPostTitle
+import com.vangaribhai.app.ui.localizedStatus
 import com.vangaribhai.app.ui.theme.ElevatedSurface
 import com.vangaribhai.app.ui.theme.Emerald
 import com.vangaribhai.app.ui.theme.Slate
@@ -52,8 +59,17 @@ import com.vangaribhai.app.ui.viewmodel.PostState
 import com.vangaribhai.app.ui.viewmodel.ScrapPost
 import com.vangaribhai.app.ui.viewmodel.UserRole
 
-private enum class FeedCategory(val label: String) {
-    ALL("All Scrap"), PAPER("Paper & Books"), METALS("Metals"), EWASTE("E-Waste"), PLASTICS("Plastics")
+private enum class FeedCategory {
+    ALL, PAPER, METALS, EWASTE, PLASTICS
+}
+
+@Composable
+private fun FeedCategory.label(): String = when (this) {
+    FeedCategory.ALL -> localized("All Scrap", "সব স্ক্র্যাপ")
+    FeedCategory.PAPER -> localized("Paper & Books", "কাগজ ও বই")
+    FeedCategory.METALS -> localized("Metals", "ধাতু")
+    FeedCategory.EWASTE -> localized("E-Waste", "ই-বর্জ্য")
+    FeedCategory.PLASTICS -> localized("Plastics", "প্লাস্টিক")
 }
 
 @Composable
@@ -63,6 +79,7 @@ fun TimelineFeed(
     role: UserRole,
     onPostSelected: (ScrapPost) -> Unit,
     onJoinAndPost: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     var category by rememberSaveable { mutableStateOf(FeedCategory.ALL) }
     var campaignFilter by rememberSaveable { mutableStateOf<String?>(null) }
@@ -79,7 +96,11 @@ fun TimelineFeed(
             (!availableOnly || post.state == PostState.AVAILABLE)
     }
 
-    LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+    LazyColumn(
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        contentPadding = PaddingValues(bottom = 96.dp),
+        modifier = modifier.fillMaxWidth(),
+    ) {
         campaigns.firstOrNull()?.let { campaign ->
             item(key = "campaign-hero") {
                 CampaignHeroCard(campaign, onJoinAndPost)
@@ -87,14 +108,14 @@ fun TimelineFeed(
         }
         item(key = "feed-title") {
             Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                Text("Nearby scrap", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
-                Text("Public posts only show an approximate neighborhood.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(localized("Nearby scrap", "কাছাকাছি স্ক্র্যাপ"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
+                Text(localized("Public posts only show an approximate neighborhood.", "সবার জন্য শুধু আনুমানিক এলাকা দেখানো হয়।"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         item(key = "filters") {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(FeedCategory.entries, key = { it.name }) { option ->
-                    FilterChip(selected = category == option, onClick = { category = option }, label = { Text(option.label) })
+                    FilterChip(selected = category == option, onClick = { category = option }, label = { Text(option.label()) })
                 }
                 items(campaigns, key = { it.id }) { campaign ->
                     FilterChip(
@@ -106,7 +127,7 @@ fun TimelineFeed(
                 item {
                     Surface(color = if (availableOnly) Emerald.copy(alpha = 0.16f) else ElevatedSurface, shape = RoundedCornerShape(20.dp)) {
                         Row(modifier = Modifier.padding(start = 10.dp, end = 3.dp, top = 2.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Text("🟢 Available Only", style = MaterialTheme.typography.labelMedium)
+                            Text(localized("🟢 Available Only", "🟢 শুধু সহজলভ্য"), style = MaterialTheme.typography.labelMedium)
                             Switch(checked = availableOnly, onCheckedChange = { availableOnly = it }, modifier = Modifier.size(width = 42.dp, height = 28.dp))
                         }
                     }
@@ -114,7 +135,7 @@ fun TimelineFeed(
             }
         }
         if (visiblePosts.isEmpty()) {
-            item { Text("No matching scrap posts nearby.", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            item { Text(localized("No matching scrap posts nearby.", "কাছাকাছি মিলে এমন কোনো স্ক্র্যাপ পোস্ট নেই।"), color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
         items(visiblePosts, key = { it.id }) { post ->
             TimelinePostCard(post, role, onClick = { onPostSelected(post) })
@@ -137,17 +158,17 @@ private fun TimelinePostCard(post: ScrapPost, role: UserRole, onClick: () -> Uni
                 Spacer(Modifier.width(9.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(post.sellerName, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                    Text(post.postedAgo, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(localizedPostedAgo(post.postedAgo), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 StatusBadge(post.state)
             }
-            Text(post.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text(localizedPostTitle(post.title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                 Surface(color = TrustCyan.copy(alpha = 0.12f), contentColor = TrustCyan, shape = RoundedCornerShape(8.dp)) {
                     Row(modifier = Modifier.padding(horizontal = 7.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Outlined.LocationOn, contentDescription = null, modifier = Modifier.size(14.dp))
                         Spacer(Modifier.width(3.dp))
-                        Text("📍 ${post.fuzzyLocation}", style = MaterialTheme.typography.labelSmall)
+                        Text("📍 ${localizedFuzzyLocation(post.fuzzyLocation)}", style = MaterialTheme.typography.labelSmall)
                     }
                 }
                 post.campaignHashtags.firstOrNull()?.let { tag ->
@@ -158,17 +179,17 @@ private fun TimelinePostCard(post: ScrapPost, role: UserRole, onClick: () -> Uni
             }
             Surface(color = Color.White.copy(alpha = 0.045f), shape = RoundedCornerShape(10.dp)) {
                 Text(
-                    "${post.estimatedWeightKg} kg  •  ${post.material}",
+                    "${post.estimatedWeightKg} ${localized("kg", "কেজি")}  •  ${localizedMaterial(post.material)}",
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
                     style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace),
                 )
             }
             CompactPhotoGrid()
             if (role == UserRole.COLLECTOR && post.state == PostState.AVAILABLE) {
-                Button(onClick = onClick, modifier = Modifier.fillMaxWidth()) { Text("⚡ Send Pickup Offer") }
+                Button(onClick = onClick, modifier = Modifier.fillMaxWidth()) { Text(localized("⚡ Send Pickup Offer", "⚡ সংগ্রহের প্রস্তাব পাঠান")) }
             } else if (role == UserRole.SELLER) {
                 Surface(color = TrustCyan.copy(alpha = 0.1f), contentColor = TrustCyan, shape = RoundedCornerShape(10.dp)) {
-                    Text("${post.pickupOffers.size} incoming Collector Offers", modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                    Text(localized("${post.pickupOffers.size} incoming Collector Offers", "${post.pickupOffers.size}টি সংগ্রাহকের প্রস্তাব এসেছে"), modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -183,7 +204,7 @@ private fun CompactPhotoGrid() {
                 modifier = Modifier.weight(1f).aspectRatio(1.45f).background(color, RoundedCornerShape(8.dp)),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(if (index == 1) Icons.Outlined.Recycling else Icons.Outlined.Image, contentDescription = "Scrap photo preview", tint = Emerald.copy(alpha = 0.7f))
+                Icon(if (index == 1) Icons.Outlined.Recycling else Icons.Outlined.Image, contentDescription = localized("Scrap photo preview", "স্ক্র্যাপ ছবির প্রিভিউ"), tint = Emerald.copy(alpha = 0.7f))
             }
         }
     }
@@ -192,9 +213,9 @@ private fun CompactPhotoGrid() {
 @Composable
 private fun StatusBadge(state: PostState) {
     val (label, color) = when (state) {
-        PostState.AVAILABLE -> "AVAILABLE" to Emerald
-        PostState.RESERVED -> "RESERVED" to Amber
-        PostState.COLLECTED -> "COLLECTED" to Slate
+        PostState.AVAILABLE -> localizedStatus(state) to Emerald
+        PostState.RESERVED -> localizedStatus(state) to Amber
+        PostState.COLLECTED -> localizedStatus(state) to Slate
     }
     Surface(color = color.copy(alpha = 0.14f), contentColor = color, shape = RoundedCornerShape(20.dp)) {
         Text(label, modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)

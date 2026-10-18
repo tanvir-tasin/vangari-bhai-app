@@ -1,6 +1,7 @@
 package com.vangaribhai.app.ui.components
 
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccountCircle
@@ -22,15 +23,25 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.dp
+import com.vangaribhai.app.ui.localized
 import com.vangaribhai.app.ui.theme.ElevatedSurface
 import com.vangaribhai.app.ui.theme.Emerald
 import com.vangaribhai.app.ui.viewmodel.MainUiState
 
-enum class AppDestination(val route: String, val label: String, val icon: ImageVector) {
-    TIMELINE("timeline", "Timeline", Icons.Outlined.Recycling),
-    CAMPAIGNS("campaigns", "Campaigns", Icons.Outlined.Campaign),
-    DEALS("deals", "Deals & Chat", Icons.Outlined.ChatBubbleOutline),
-    PROFILE("profile", "Profile / KYC", Icons.Outlined.AccountCircle),
+enum class AppDestination(val route: String, val icon: ImageVector) {
+    TIMELINE("timeline", Icons.Outlined.Recycling),
+    CAMPAIGNS("campaigns", Icons.Outlined.Campaign),
+    DEALS("deals", Icons.Outlined.ChatBubbleOutline),
+    PROFILE("profile", Icons.Outlined.AccountCircle),
+}
+
+@Composable
+private fun AppDestination.label(): String = when (this) {
+    AppDestination.TIMELINE -> localized("Timeline", "টাইমলাইন")
+    AppDestination.CAMPAIGNS -> localized("Campaigns", "ক্যাম্পেইন")
+    AppDestination.DEALS -> localized("Deals", "ডিল")
+    AppDestination.PROFILE -> localized("Profile", "প্রোফাইল")
 }
 
 @Composable
@@ -43,11 +54,13 @@ fun VangariAppScaffold(
     onPostScrap: () -> Unit,
     content: @Composable (PaddingValues) -> Unit,
 ) {
+    BoxWithConstraints {
+        val compact = maxWidth < 480.dp
     Scaffold(
         topBar = {
             Surface(color = MaterialTheme.colorScheme.background) {
                 androidx.compose.foundation.layout.Column {
-                    TopHeader(uiState.role, uiState.language, onRoleSwitch, onLanguageToggle)
+                    TopHeader(uiState.role, uiState.language, onRoleSwitch, onLanguageToggle, compact)
                     ReferenceMarketRateTicker(uiState.marketRates)
                 }
             }
@@ -59,8 +72,9 @@ fun VangariAppScaffold(
                         NavigationBarItem(
                             selected = currentRoute == destination.route,
                             onClick = { onNavigate(destination) },
-                            icon = { Icon(destination.icon, contentDescription = destination.label) },
-                            label = { Text(destination.label) },
+                            icon = { Icon(destination.icon, contentDescription = destination.label()) },
+                            label = { Text(destination.label(), maxLines = 1) },
+                            alwaysShowLabel = !compact,
                             colors = NavigationBarItemDefaults.colors(indicatorColor = Emerald.copy(alpha = 0.18f)),
                         )
                     }
@@ -71,7 +85,7 @@ fun VangariAppScaffold(
             ExtendedFloatingActionButton(
                 onClick = onPostScrap,
                 icon = { Icon(Icons.Outlined.Add, contentDescription = null) },
-                text = { Text("Post Scrap") },
+                text = { Text(if (compact) localized("Post", "পোস্ট") else localized("Post Scrap", "স্ক্র্যাপ পোস্ট")) },
                 containerColor = Emerald,
                 contentColor = Color(0xFF002113),
             )
@@ -79,4 +93,5 @@ fun VangariAppScaffold(
         floatingActionButtonPosition = FabPosition.Center,
         content = content,
     )
+    }
 }

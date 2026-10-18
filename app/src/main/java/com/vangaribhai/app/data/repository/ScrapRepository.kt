@@ -15,7 +15,10 @@ import retrofit2.http.POST
 import retrofit2.http.PATCH
 import retrofit2.http.Path
 import java.io.IOException
-import java.time.Instant
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
 
 data class ApiScrapPost(
     val id: String,
@@ -113,7 +116,14 @@ class ScrapRepository(
         status = post.state.name,
         campaign_id = post.campaignHashtags.firstOrNull(),
         accepted_collector_id = post.pickupOffers.firstOrNull { it.isAccepted }?.collectorId,
-        reserved_until = if (post.state == PostState.RESERVED) Instant.now().plusSeconds(10_800).toString() else null,
-        created_at = Instant.now().toString(),
+        reserved_until = if (post.state == PostState.RESERVED) isoTimestamp(10_800_000) else null,
+        created_at = isoTimestamp(),
     )
+
+    private fun isoTimestamp(offsetMillis: Long = 0): String = SimpleDateFormat(
+        "yyyy-MM-dd'T'HH:mm:ss'Z'",
+        Locale.US,
+    ).apply {
+        timeZone = TimeZone.getTimeZone("UTC")
+    }.format(Date(System.currentTimeMillis() + offsetMillis))
 }

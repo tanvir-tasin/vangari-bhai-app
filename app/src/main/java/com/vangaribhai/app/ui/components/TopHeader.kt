@@ -22,10 +22,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import com.vangaribhai.app.ui.LocalAppLanguage
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.vangaribhai.app.ui.localized
 import com.vangaribhai.app.ui.theme.ElevatedSurface
 import com.vangaribhai.app.ui.theme.Emerald
 import com.vangaribhai.app.ui.theme.TrustCyan
@@ -39,20 +41,19 @@ fun TopHeader(
     language: AppLanguage,
     onRoleSwitch: () -> Unit,
     onLanguageToggle: () -> Unit,
+    compact: Boolean,
 ) {
     Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        if (compact) {
+            Text("Vangari Bhai", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text(localized("Dhaka’s local scrap exchange", "ঢাকার স্থানীয় স্ক্র্যাপ বিনিময়"), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            LocationPill()
+        } else Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f)) {
                 Text("Vangari Bhai", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                Text("Dhaka’s local scrap exchange", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(localized("Dhaka’s local scrap exchange", "ঢাকার স্থানীয় স্ক্র্যাপ বিনিময়"), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            Surface(color = Emerald.copy(alpha = 0.12f), contentColor = Emerald, shape = RoundedCornerShape(20.dp)) {
-                Row(modifier = Modifier.padding(horizontal = 9.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Outlined.LocationOn, contentDescription = null, modifier = Modifier.size(15.dp))
-                    Spacer(Modifier.width(4.dp))
-                    Text("Dhaka • Within 3 km", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
-                }
-            }
+            LocationPill()
         }
         Row(modifier = Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(
@@ -60,7 +61,11 @@ fun TopHeader(
                 onClick = onRoleSwitch,
                 label = {
                     Text(
-                        if (role == UserRole.SELLER) "Viewing as: Seller" else "Viewing as: Verified Collector",
+                        if (role == UserRole.SELLER) {
+                            localized("Viewing as: Seller", "দেখছেন: বিক্রেতা")
+                        } else {
+                            localized("Viewing as: Verified Collector", "দেখছেন: যাচাইকৃত সংগ্রাহক")
+                        },
                         style = MaterialTheme.typography.labelMedium,
                     )
                 },
@@ -70,6 +75,17 @@ fun TopHeader(
                 onClick = onLanguageToggle,
                 label = { Text(if (language == AppLanguage.EN) "EN | বাংলা" else "বাংলা | EN") },
             )
+        }
+    }
+}
+
+@Composable
+private fun LocationPill() {
+    Surface(color = Emerald.copy(alpha = 0.12f), contentColor = Emerald, shape = RoundedCornerShape(20.dp)) {
+        Row(modifier = Modifier.padding(horizontal = 9.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Outlined.LocationOn, contentDescription = null, modifier = Modifier.size(15.dp))
+            Spacer(Modifier.width(4.dp))
+            Text(localized("Dhaka • Within 3 km", "ঢাকা • ৩ কিমির মধ্যে"), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
         }
     }
 }
@@ -87,13 +103,40 @@ fun ReferenceMarketRateTicker(rates: List<MarketRate>) {
         ) {
             Icon(Icons.Outlined.Sell, contentDescription = null, tint = Emerald, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
-            Text("TODAY'S AVG DHAKA SCRAP RATES:", style = MaterialTheme.typography.labelSmall, color = Emerald, fontWeight = FontWeight.Bold)
+            Text(
+                localized("TODAY'S AVG DHAKA SCRAP RATES:", "আজকের ঢাকার স্ক্র্যাপ বাজার দর:"),
+                style = MaterialTheme.typography.labelSmall,
+                color = Emerald,
+                fontWeight = FontWeight.Bold,
+            )
             rates.forEach { rate ->
                 Spacer(Modifier.width(9.dp))
-                Text("${rate.material} ${rate.displayRate}", style = MaterialTheme.typography.labelMedium)
+                Text("${rate.material.localizedRateName()} ${rate.displayRate.toBanglaRate()}", style = MaterialTheme.typography.labelMedium)
                 Spacer(Modifier.width(9.dp))
                 Text("•", color = TrustCyan)
             }
         }
     }
 }
+
+@Composable
+private fun String.localizedRateName(): String = when (this) {
+    "Newspaper" -> localized("Newspaper", "খবরের কাগজ")
+    "Iron" -> localized("Iron", "লোহা")
+    "Plastic" -> localized("Plastic", "প্লাস্টিক")
+    "Carton" -> localized("Carton", "কার্টন")
+    "E-Waste" -> localized("E-Waste", "ই-বর্জ্য")
+    else -> this
+}
+
+@Composable
+private fun String.toBanglaRate(): String = if (LocalAppLanguage.current == AppLanguage.BN) {
+    when (this) {
+        "৳30/kg" -> "৩০ টাকা/কেজি"
+        "৳48/kg" -> "৪৮ টাকা/কেজি"
+        "৳22/kg" -> "২২ টাকা/কেজি"
+        "৳18/kg" -> "১৮ টাকা/কেজি"
+        "Negotiable" -> "আলোচনা সাপেক্ষ"
+        else -> this
+    }
+} else this
