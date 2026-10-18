@@ -40,6 +40,7 @@ data class CollectorProfile(
     val rating: Double,
     val completedPickups: Int,
     val dhakaZone: String,
+    val phoneNumber: String,
     val securityPin: String,
 )
 
@@ -89,8 +90,10 @@ data class MainUiState(
 
 interface ScrapRepository {
     val data: StateFlow<MockAppData>
-    fun markCollected(postId: String)
+    fun completeHandover(postId: String, collectorId: String)
     fun acceptOffer(postId: String, offerId: String)
+    fun cancelDeal(postId: String)
+    fun setCollectorKycStatus(collectorId: String, status: KycStatus)
 }
 
 /** Local source for the first app slice; network and Room sources can implement [ScrapRepository]. */
@@ -98,8 +101,8 @@ class LocalMockScrapRepository : ScrapRepository {
     override val data = MutableStateFlow(
         MockAppData(
             collectors = listOf(
-                CollectorProfile("kamal", "Kamal Hossain", KycStatus.VERIFIED, 4.9, 112, "Dhaka North • Badda and Mirpur", "4827"),
-                CollectorProfile("sadia", "Sadia Recycling Co.", KycStatus.VERIFIED, 4.8, 167, "Dhaka North • Uttara corridor", "7361"),
+                CollectorProfile("kamal", "Kamal Hossain", KycStatus.VERIFIED, 4.9, 112, "Dhaka North • Badda and Mirpur", "+880 1712-345678", "4827"),
+                CollectorProfile("sadia", "Sadia Recycling Co.", KycStatus.VERIFIED, 4.8, 167, "Dhaka North • Uttara corridor", "+880 1818-987654", "7361"),
             ),
             campaigns = listOf(
                 CommunityCampaign(
@@ -190,10 +193,13 @@ class LocalMockScrapRepository : ScrapRepository {
         ),
     )
 
-    override fun markCollected(postId: String) {
+    override fun completeHandover(postId: String, collectorId: String) {
         data.value = data.value.copy(
             posts = data.value.posts.map { post ->
                 if (post.id == postId && post.state == PostState.RESERVED) post.copy(state = PostState.COLLECTED) else post
+            },
+            collectors = data.value.collectors.map { collector ->
+                if (collector.id == collectorId) collector.copy(completedPickups = collector.completedPickups + 1) else collector
             },
         )
     }
@@ -207,6 +213,24 @@ class LocalMockScrapRepository : ScrapRepository {
                         pickupOffers = post.pickupOffers.map { offer -> offer.copy(isAccepted = offer.id == offerId) },
                     )
                 } else post
+            },
+        )
+    }
+
+    override fun cancelDeal(postId: String) {
+        data.value = data.value.copy(
+            posts = data.value.posts.map { post ->
+                if (post.id == postId && post.state == PostState.RESERVED) {
+                    post.copy(state = PostState.AVAILABLE, pickupOffers = post.pickupOffers.map { it.copy(isAccepted = false) })
+                } else post
+            },
+        )
+    }
+
+    override fun setCollectorKycStatus(collectorId: String, status: KycStatus) {
+        data.value = data.value.copy(
+            collectors = data.value.collectors.map { collector ->
+                if (collector.id == collectorId) collector.copy(nidKycStatus = status) else collector
             },
         )
     }
@@ -240,11 +264,21 @@ class MainViewModel(
         val post = repository.data.value.posts.firstOrNull { it.id == postId } ?: return false
         val acceptedOffer = post.pickupOffers.firstOrNull { it.isAccepted } ?: return false
         val collector = repository.data.value.collectors.firstOrNull { it.id == acceptedOffer.collectorId } ?: return false
-        return (pin == collector.securityPin).also { isVerified -> if (isVerified) repository.markCollected(postId) }
+        return (pin == collector.securityPin).also { isVerified -> if (isVerified) repository.completeHandover(postId, collector.id) }
     }
 
     fun acceptCollectorOffer(postId: String, offerId: String) {
         repository.acceptOffer(postId, offerId)
+    }
+
+    fun cancelDeal(postId: String) {
+        repository.cancelDeal(postId)
+    }
+
+    fun toggleCollectorKyc(collectorId: String) {
+        val collector = repository.data.value.collectors.firstOrNull { it.id == collectorId } ?: return
+        val newStatus = if (collector.nidKycStatus == KycStatus.VERIFIED) KycStatus.PENDING else KycStatus.VERIFIED
+        repository.setCollectorKycStatus(collectorId, newStatus)
     }
 
     companion object {

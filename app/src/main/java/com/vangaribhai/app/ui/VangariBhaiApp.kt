@@ -20,7 +20,9 @@ import androidx.navigation.compose.rememberNavController
 import com.vangaribhai.app.ui.components.AppDestination
 import com.vangaribhai.app.ui.components.CampaignHeroCard
 import com.vangaribhai.app.ui.components.CreatePostBottomSheet
+import com.vangaribhai.app.ui.components.DealChatScreen
 import com.vangaribhai.app.ui.components.PostDetailBottomSheet
+import com.vangaribhai.app.ui.components.ProfileKYCView
 import com.vangaribhai.app.ui.components.TimelineFeed
 import com.vangaribhai.app.ui.components.VangariAppScaffold
 import com.vangaribhai.app.ui.viewmodel.MainViewModel
@@ -34,6 +36,7 @@ fun VangariBhaiApp(viewModel: MainViewModel) {
     val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
     var showCreatePost by rememberSaveable { mutableStateOf(false) }
     var selectedPost by remember { mutableStateOf<ScrapPost?>(null) }
+    var activeDealPostId by rememberSaveable { mutableStateOf<String?>(null) }
 
     VangariAppScaffold(
         uiState = uiState,
@@ -72,13 +75,18 @@ fun VangariBhaiApp(viewModel: MainViewModel) {
             }
             composable(AppDestination.DEALS.route) {
                 DealChatScreen(
-                    post = uiState.posts.firstOrNull { it.state == PostState.RESERVED }
+                    post = uiState.posts.firstOrNull { it.id == activeDealPostId }
+                        ?: uiState.posts.firstOrNull { it.state == PostState.RESERVED }
                         ?: uiState.posts.firstOrNull { it.id == "mirpur-iron" },
+                    collectors = uiState.collectors,
                     role = uiState.role,
                     onVerifyPin = viewModel::verifyHandoverPin,
+                    onCancelDeal = viewModel::cancelDeal,
                 )
             }
-            composable(AppDestination.PROFILE.route) { ProfileKYCView() }
+            composable(AppDestination.PROFILE.route) {
+                ProfileKYCView(uiState.collectors.firstOrNull(), onToggleKyc = viewModel::toggleCollectorKyc)
+            }
         }
     }
 
@@ -92,6 +100,7 @@ fun VangariBhaiApp(viewModel: MainViewModel) {
             onAcceptOffer = { offer ->
                 viewModel.acceptCollectorOffer(post.id, offer.id)
                 selectedPost = null
+                activeDealPostId = post.id
                 navController.navigate(AppDestination.DEALS.route) { launchSingleTop = true }
             },
         )

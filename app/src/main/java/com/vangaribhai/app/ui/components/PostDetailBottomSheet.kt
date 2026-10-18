@@ -47,6 +47,7 @@ import com.vangaribhai.app.ui.theme.Emerald
 import com.vangaribhai.app.ui.theme.TrustCyan
 import com.vangaribhai.app.ui.viewmodel.CollectorProfile
 import com.vangaribhai.app.ui.viewmodel.Comment
+import com.vangaribhai.app.ui.viewmodel.KycStatus
 import com.vangaribhai.app.ui.viewmodel.PickupOffer
 import com.vangaribhai.app.ui.viewmodel.PostState
 import com.vangaribhai.app.ui.viewmodel.ScrapPost
@@ -148,7 +149,11 @@ private fun CollectorOfferCard(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Outlined.VerifiedUser, contentDescription = "Admin Verified KYC", modifier = Modifier.size(15.dp), tint = TrustCyan)
                         Spacer(Modifier.width(3.dp))
-                        Text("Admin Verified KYC ✓", style = MaterialTheme.typography.labelSmall, color = TrustCyan)
+                        Text(
+                            if (collector.nidKycStatus == KycStatus.VERIFIED) "Admin Verified KYC ✓" else "Pending Admin Review",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (collector.nidKycStatus == KycStatus.VERIFIED) TrustCyan else MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
                 }
             }
