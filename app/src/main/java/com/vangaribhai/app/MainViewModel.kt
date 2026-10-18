@@ -88,6 +88,17 @@ class LocalMockScrapRepository : ScrapRepository {
                 campaignHashtags = listOf("#LakeSideCleanUp"),
                 postedAgo = "Yesterday",
             ),
+            ScrapPost(
+                id = "mirpur-ewaste",
+                title = "Old router, keyboard, and charging cables",
+                material = "E-Waste",
+                estimatedWeightKg = 7.4,
+                fuzzyLocation = "Mirpur 10, within walking distance of the circle",
+                distanceKm = 4.6,
+                state = PostState.AVAILABLE,
+                campaignHashtags = listOf("#EWasteDropDhaka", "#RepairOrRecycle"),
+                postedAgo = "2 hr ago",
+            ),
         ),
     )
 
